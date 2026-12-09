@@ -10,12 +10,11 @@ There are 4 major components to the application:
 
 ## Supported Versions
 
-|-----------------|
 | Legacy Versions |
 |-----------------|
 | 1.12.1          |
 | 2.4.3           |
-|-----------------|
+
 | Modern Versions |
 |-----------------|
 | 1.14.0          |
@@ -23,7 +22,6 @@ There are 4 major components to the application:
 | 1.14.2          |
 | 2.5.2           |
 | 2.5.3           |
-|-----------------|
 
 ## Usage Instructions
 
