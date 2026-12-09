@@ -27,7 +27,7 @@ public static class Time
     public const int Year = Month * 12;
     public const int InMilliseconds = 1000;
 
-    public static readonly DateTime ApplicationStartTime = DateTime.Now;
+    public static readonly long ApplicationStartTickCount = Environment.TickCount64;
 
     /// <summary>
     /// Gets the current Unix time.
@@ -71,7 +71,7 @@ public static class Time
 
     public static uint GetMSTime()
     {
-        return (uint)(DateTime.Now - ApplicationStartTime).ToMilliseconds();
+        return (uint)(Environment.TickCount64 - ApplicationStartTickCount);
     }
 
     public static uint GetMSTimeDiff(uint oldMSTime, uint newMSTime)
