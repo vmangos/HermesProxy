@@ -361,4 +361,16 @@ namespace HermesProxy.World.Server.Packets
         public WowGuid128 PetGUID;
         public uint SpellID;
     }
+
+    class PetTameFailure : ServerPacket
+    {
+        public PetTameFailure() : base(Opcode.SMSG_PET_TAME_FAILURE, ConnectionType.Instance) { }
+
+        public override void Write()
+        {
+            _worldPacket.WriteUInt8(Reason);
+        }
+
+        public byte Reason;
+    }
 }
