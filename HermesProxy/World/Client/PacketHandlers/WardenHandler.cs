@@ -1162,6 +1162,7 @@ namespace HermesProxy.World.Client
 
             // EndScene memory scan
             public uint g_theGxDevicePtr;
+            public uint g_gxDevicePtr_OfsApiKind;
             public uint OfsDevice2;
             public uint OfsDevice3;
             public uint OfsDevice4;
@@ -1241,6 +1242,7 @@ namespace HermesProxy.World.Client
 
                 // EndScene memory scan
                 _scriptedOffsets.g_theGxDevicePtr = 0xC0ED38;
+                _scriptedOffsets.g_gxDevicePtr_OfsApiKind = 0x1FC;
                 _scriptedOffsets.OfsDevice2 = 0x38A8;
                 _scriptedOffsets.OfsDevice3 = 0x0;
                 _scriptedOffsets.OfsDevice4 = 0xA8;
@@ -1285,6 +1287,7 @@ namespace HermesProxy.World.Client
 
                 // EndScene memory scan
                 _scriptedOffsets.g_theGxDevicePtr = 0xC0ED38;
+                _scriptedOffsets.g_gxDevicePtr_OfsApiKind = 0x1FC;
                 _scriptedOffsets.OfsDevice2 = 0x38A8;
                 _scriptedOffsets.OfsDevice3 = 0x0;
                 _scriptedOffsets.OfsDevice4 = 0xA8;
@@ -1329,6 +1332,7 @@ namespace HermesProxy.World.Client
 
                 // EndScene memory scan
                 _scriptedOffsets.g_theGxDevicePtr = 0xC133E0;
+                _scriptedOffsets.g_gxDevicePtr_OfsApiKind = 0x1FC;
                 _scriptedOffsets.OfsDevice2 = 0x38A8;
                 _scriptedOffsets.OfsDevice3 = 0x0;
                 _scriptedOffsets.OfsDevice4 = 0xA8;
@@ -1373,6 +1377,7 @@ namespace HermesProxy.World.Client
 
                 // EndScene memory scan
                 _scriptedOffsets.g_theGxDevicePtr = 0xD2A15C;
+                _scriptedOffsets.g_gxDevicePtr_OfsApiKind = 0x1FC;
                 _scriptedOffsets.OfsDevice2 = 0x3864;
                 _scriptedOffsets.OfsDevice3 = 0x0;
                 _scriptedOffsets.OfsDevice4 = 0xA8;
@@ -3377,6 +3382,11 @@ namespace HermesProxy.World.Client
                             {
                                 results.WriteBool(false);
                                 results.WriteUInt32(_scriptedAnswers.EndSceneAddress);
+                            }
+                            else if (memoryOffset == (_scriptedAnswers.EndSceneAddress + _scriptedOffsets.g_gxDevicePtr_OfsApiKind) && bytesToRead == 4)
+                            {
+                                results.WriteBool(false);
+                                results.WriteUInt32(1); // 0 = OpenGL ; 1 = Direct3D
                             }
                             else if (memoryOffset == (_scriptedAnswers.EndSceneAddress + _scriptedOffsets.OfsDevice2) && bytesToRead == 4)
                             {
