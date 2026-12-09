@@ -379,9 +379,9 @@ namespace HermesProxy.World
                     return new WowGuid64(HighGuidTypeLegacy.Item, (uint)guid.GetCounter());
                 case HighGuidType.Transport:
                     if (guid.GetEntry() != 0)
-                        return new WowGuid64(HighGuidTypeLegacy.Transport, guid.GetEntry(), (uint)guid.GetCounter());
+                        return new WowGuid64((LegacyVersion.ExpansionVersion > 1) ? HighGuidTypeLegacy.Transport : HighGuidTypeLegacy.Transport2, guid.GetEntry(), (uint)guid.GetCounter());
                     else
-                        return new WowGuid64(HighGuidTypeLegacy.MOTransport, (uint)guid.GetCounter());
+                        return new WowGuid64((LegacyVersion.ExpansionVersion > 1) ? HighGuidTypeLegacy.MOTransport : HighGuidTypeLegacy.MOTransport2, (uint)guid.GetCounter());
                 case HighGuidType.RaidGroup:
                     return new WowGuid64(HighGuidTypeLegacy.Group, (uint)guid.GetCounter());
                 case HighGuidType.GameObject:
