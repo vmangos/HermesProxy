@@ -2202,7 +2202,7 @@ namespace HermesProxy.World
             return null;
         }
 
-        public static void GenerateItemUpdateIfNeeded(ItemTemplate item)
+        public static HotfixRecord GenerateItemUpdateIfNeeded(ItemTemplate item)
         {
             HotfixRecords.Item row = GetExistingItemRow((int)item.Entry);
             if (row != null)
@@ -2294,6 +2294,7 @@ namespace HermesProxy.World
                     record.RecordId = (uint)row.Id;
                     WriteItemHotfix(row, record.HotfixContent);
                     Hotfixes.Add(record.HotfixId, record);
+                    return record;
                 }
             }
             else
@@ -2313,7 +2314,10 @@ namespace HermesProxy.World
                 record.RecordId = (uint)row.Id;
                 WriteItemHotfix(row, record.HotfixContent);
                 Hotfixes.Add(record.HotfixId, record);
+                return record;
             }
+
+            return null;
         }
         #endregion
         #region ItemEffect
@@ -2407,7 +2411,7 @@ namespace HermesProxy.World
             return null;
         }
 
-        public static void GenerateItemEffectUpdateIfNeeded(ItemTemplate item, byte slot)
+        public static HotfixRecord GenerateItemEffectUpdateIfNeeded(ItemTemplate item, byte slot)
         {
             HotfixRecords.ItemEffect effect = GetExistingItemEffectRow((int)item.Entry, slot);
             if (effect != null)
@@ -2451,6 +2455,7 @@ namespace HermesProxy.World
                         record.RecordId = (uint)effect.Id;
                         WriteItemEffectHotfix(effect, record.HotfixContent);
                         Hotfixes.Add(record.HotfixId, record);
+                        return record;
                     }
                     else
                     {
@@ -2465,6 +2470,7 @@ namespace HermesProxy.World
                         record.UniqueId = record.HotfixId;
                         record.RecordId = (uint)effect.Id;
                         Hotfixes.Add(record.HotfixId, record);
+                        return record;
                     }
                 }
             }
@@ -2492,7 +2498,10 @@ namespace HermesProxy.World
                 record.RecordId = (uint)effect.Id;
                 WriteItemEffectHotfix(effect, record.HotfixContent);
                 Hotfixes.Add(record.HotfixId, record);
+                return record;
             }
+
+            return null;
         }
         #endregion
         #region ItemSparse
@@ -2904,7 +2913,7 @@ namespace HermesProxy.World
             return null;
         }
 
-        public static void GenerateItemSparseUpdateIfNeeded(ItemTemplate item)
+        public static HotfixRecord GenerateItemSparseUpdateIfNeeded(ItemTemplate item)
         {
             HotfixRecords.ItemSparse row = GetExistingItemSparseRow((int)item.Entry);
             if (row != null)
@@ -3132,6 +3141,7 @@ namespace HermesProxy.World
                     record.RecordId = (uint)row.Id;
                     WriteItemSparseHotfix(row, record.HotfixContent);
                     Hotfixes.Add(record.HotfixId, record);
+                    return record;
                 }
             }
             else
@@ -3151,7 +3161,10 @@ namespace HermesProxy.World
                 record.RecordId = (uint)row.Id;
                 WriteItemSparseHotfix(row, record.HotfixContent);
                 Hotfixes.Add(record.HotfixId, record);
+                return record;
             }
+
+            return null;
         }
         #endregion
         #region CreatureDisplayInfo

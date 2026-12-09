@@ -660,19 +660,28 @@ namespace HermesProxy.World.Client
             if (LegacyVersion.AddedInVersion(ClientVersionBuild.V3_1_0_9767))
                 item.HolidayID = packet.ReadInt32();
 
-            GameData.GenerateItemUpdateIfNeeded(item);
+            GenerateAndSendItemUpdatesIfNeeded(item);
+            GameData.StoreItemTemplate((uint)entry.Key, item);
+        }
 
-            for (byte i = 0; i < 5; i++)
-                GameData.GenerateItemEffectUpdateIfNeeded(item, i);
+        void GenerateAndSendItemUpdatesIfNeeded(ItemTemplate item)
+        {
+            HotfixRecord itemUpdate = GameData.GenerateItemUpdateIfNeeded(item);
+            if (itemUpdate != null)
+            {
+                HotFixMessage message = new();
+                message.Hotfixes.Add(itemUpdate);
+                SendPacketToClient(message);
 
-            GameData.GenerateItemSparseUpdateIfNeeded(item);
-
-            if (GetSession().GameState.RequestedItemHotfixes.Contains((uint)entry.Key))
+                DBReply reply = new(itemUpdate);
+                SendPacketToClient(reply);
+            }
+            else if (GetSession().GameState.RequestedItemHotfixes.Contains(item.Entry))
             {
                 HotfixRecords.Item row = GameData.GetExistingItemRow((int)item.Entry);
 
                 DBReply reply = new();
-                reply.RecordID = (uint)entry.Key;
+                reply.RecordID = (uint)item.Entry;
                 reply.TableHash = DB2Hash.Item;
                 reply.Status = HotfixStatus.Valid;
                 reply.Timestamp = (uint)Time.UnixTime;
@@ -680,12 +689,22 @@ namespace HermesProxy.World.Client
                 SendPacketToClient(reply);
             }
 
-            if (GetSession().GameState.RequestedItemSparseHotfixes.Contains((uint)entry.Key))
+            HotfixRecord sparseUpdate = GameData.GenerateItemSparseUpdateIfNeeded(item);
+            if (sparseUpdate != null)
+            {
+                HotFixMessage message = new();
+                message.Hotfixes.Add(sparseUpdate);
+                SendPacketToClient(message);
+
+                DBReply reply = new(sparseUpdate);
+                SendPacketToClient(reply);
+            }
+            else if (GetSession().GameState.RequestedItemSparseHotfixes.Contains(item.Entry))
             {
                 HotfixRecords.ItemSparse row = GameData.GetExistingItemSparseRow((int)item.Entry);
 
                 DBReply reply = new();
-                reply.RecordID = (uint)entry.Key;
+                reply.RecordID = (uint)item.Entry;
                 reply.TableHash = DB2Hash.ItemSparse;
                 reply.Status = HotfixStatus.Valid;
                 reply.Timestamp = (uint)Time.UnixTime;
@@ -693,12 +712,22 @@ namespace HermesProxy.World.Client
                 SendPacketToClient(reply);
             }
 
-            if (GetSession().GameState.RequestedItemHotfixes.Contains((uint)entry.Key) ||
-                GetSession().GameState.RequestedItemSparseHotfixes.Contains((uint)entry.Key))
+            for (byte i = 0; i < 5; i++)
             {
-                for (byte i = 0; i < 5; i++)
+                HotfixRecord effectUpdate = GameData.GenerateItemEffectUpdateIfNeeded(item, i);
+                if (effectUpdate != null)
                 {
-                    HotfixRecords.ItemEffect effect = GameData.GetExistingItemEffectRow(entry.Key, i);
+                    HotFixMessage message = new();
+                    message.Hotfixes.Add(effectUpdate);
+                    SendPacketToClient(message);
+
+                    DBReply reply = new(effectUpdate);
+                    SendPacketToClient(reply);
+                }
+                else if (GetSession().GameState.RequestedItemHotfixes.Contains(item.Entry) ||
+                         GetSession().GameState.RequestedItemSparseHotfixes.Contains(item.Entry))
+                {
+                    HotfixRecords.ItemEffect effect = GameData.GetExistingItemEffectRow((int)item.Entry, i);
                     if (effect != null)
                     {
                         DBReply reply = new();
@@ -711,8 +740,6 @@ namespace HermesProxy.World.Client
                     }
                 }
             }
-
-            GameData.StoreItemTemplate((uint)entry.Key, item);
         }
 
         [PacketHandler(Opcode.SMSG_QUERY_PET_NAME_RESPONSE)]
