@@ -2045,14 +2045,17 @@ namespace HermesProxy.World.Client
                     for (int i = 0; i < 19; i++)
                     {
                         int itemIdIndex = PLAYER_VISIBLE_ITEM_1_0 + i * offset;
-                        int enchantIdIndex = PLAYER_VISIBLE_ITEM_1_0 + 1 + i * offset;
-                        if (updateMaskArray[itemIdIndex] || updateMaskArray[enchantIdIndex])
+                        int permEnchantIndex = PLAYER_VISIBLE_ITEM_1_0 + 1 + i * offset;
+                        int tempEnchantIndex = PLAYER_VISIBLE_ITEM_1_0 + 2 + i * offset;
+                        if (updateMaskArray[itemIdIndex] || updateMaskArray[permEnchantIndex] || updateMaskArray[tempEnchantIndex])
                         {
                             updateData.PlayerData.VisibleItems[i] = new VisibleItem();
                             if (updates.ContainsKey(itemIdIndex))
                                 updateData.PlayerData.VisibleItems[i].ItemID = updates[itemIdIndex].Int32Value;
-                            if (updates.ContainsKey(enchantIdIndex))
-                                updateData.PlayerData.VisibleItems[i].ItemVisual = (ushort)GameData.GetItemEnchantVisual(updates[enchantIdIndex].UInt32Value);
+                            if (updates.ContainsKey(tempEnchantIndex))
+                                updateData.PlayerData.VisibleItems[i].ItemVisual = (ushort)GameData.GetItemEnchantVisual(updates[tempEnchantIndex].UInt32Value);
+                            else if (updates.ContainsKey(permEnchantIndex))
+                                updateData.PlayerData.VisibleItems[i].ItemVisual = (ushort)GameData.GetItemEnchantVisual(updates[permEnchantIndex].UInt32Value);
                         }
                     }
                 }
