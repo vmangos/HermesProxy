@@ -537,5 +537,129 @@ namespace HermesProxy.World.Objects
             if (MathFunctions.fuzzyNe(SplineElevation, 0.0f))
                 AddMovementFlag(MovementFlagModern.SplineElevation);
         }
+
+        public void ResolveMovementFlagApplicationDiscrepancies(ref Opcode opcode, GameSessionData gameState)
+        {
+            // The legacy clients never send a START opcode without the accompanying movement flag,
+            // but the modern clients do that if you change movement while falling, because they
+            // have additional PENDING flags to signal client intends to begin moving once it lands.
+
+            // Fall end opcodes can apply any flag.
+            if (opcode == Opcode.CMSG_MOVE_FALL_LAND || opcode == Opcode.CMSG_MOVE_START_SWIM)
+                return;
+
+            MovementInfo moveInfo = this;
+            MovementInfo oldMoveInfo = gameState.CurrentPlayerMovementInfo;
+            if (oldMoveInfo == null)
+                return;
+
+            if (opcode == Opcode.CMSG_MOVE_START_FORWARD)
+            {
+                if (!moveInfo.HasMovementFlag(MovementFlagModern.Forward))
+                    opcode = Opcode.CMSG_MOVE_SET_FACING;
+            }
+            else
+            {
+                if (moveInfo.HasMovementFlag(MovementFlagModern.Forward) &&
+                   !oldMoveInfo.HasMovementFlag(MovementFlagModern.Forward))
+                    opcode = Opcode.CMSG_MOVE_START_FORWARD;
+            }
+
+            if (opcode == Opcode.CMSG_MOVE_START_BACKWARD)
+            {
+                if (!moveInfo.HasMovementFlag(MovementFlagModern.Backward))
+                    opcode = Opcode.CMSG_MOVE_SET_FACING;
+            }
+            else
+            {
+                if (moveInfo.HasMovementFlag(MovementFlagModern.Backward) &&
+                   !oldMoveInfo.HasMovementFlag(MovementFlagModern.Backward))
+                    opcode = Opcode.CMSG_MOVE_START_BACKWARD;
+            }
+
+            if (opcode == Opcode.CMSG_MOVE_START_PITCH_DOWN)
+            {
+                if (!moveInfo.HasMovementFlag(MovementFlagModern.PitchDown))
+                    opcode = Opcode.CMSG_MOVE_SET_FACING;
+            }
+            else
+            {
+                if (moveInfo.HasMovementFlag(MovementFlagModern.PitchDown) &&
+                   !oldMoveInfo.HasMovementFlag(MovementFlagModern.PitchDown))
+                    opcode = Opcode.CMSG_MOVE_START_PITCH_DOWN;
+            }
+
+            if (opcode == Opcode.CMSG_MOVE_START_PITCH_UP)
+            {
+                if (!moveInfo.HasMovementFlag(MovementFlagModern.PitchUp))
+                    opcode = Opcode.CMSG_MOVE_SET_FACING;
+            }
+            else
+            {
+                if (moveInfo.HasMovementFlag(MovementFlagModern.PitchUp) &&
+                   !oldMoveInfo.HasMovementFlag(MovementFlagModern.PitchUp))
+                    opcode = Opcode.CMSG_MOVE_START_PITCH_UP;
+            }
+
+            if (opcode == Opcode.CMSG_MOVE_START_STRAFE_LEFT)
+            {
+                if (!moveInfo.HasMovementFlag(MovementFlagModern.StrafeLeft))
+                    opcode = Opcode.CMSG_MOVE_SET_FACING;
+            }
+            else
+            {
+                if (moveInfo.HasMovementFlag(MovementFlagModern.StrafeLeft) &&
+                   !oldMoveInfo.HasMovementFlag(MovementFlagModern.StrafeLeft))
+                    opcode = Opcode.CMSG_MOVE_START_STRAFE_LEFT;
+            }
+
+            if (opcode == Opcode.CMSG_MOVE_START_STRAFE_RIGHT)
+            {
+                if (!moveInfo.HasMovementFlag(MovementFlagModern.StrafeRight))
+                    opcode = Opcode.CMSG_MOVE_SET_FACING;
+            }
+            else
+            {
+                if (moveInfo.HasMovementFlag(MovementFlagModern.StrafeRight) &&
+                   !oldMoveInfo.HasMovementFlag(MovementFlagModern.StrafeRight))
+                    opcode = Opcode.CMSG_MOVE_START_STRAFE_RIGHT;
+            }
+
+            if (opcode == Opcode.CMSG_MOVE_START_SWIM)
+            {
+                if (!moveInfo.HasMovementFlag(MovementFlagModern.Swimming))
+                    opcode = Opcode.CMSG_MOVE_SET_FACING;
+            }
+            else
+            {
+                if (moveInfo.HasMovementFlag(MovementFlagModern.Swimming) &&
+                   !oldMoveInfo.HasMovementFlag(MovementFlagModern.Swimming))
+                    opcode = Opcode.CMSG_MOVE_START_SWIM;
+            }
+
+            if (opcode == Opcode.CMSG_MOVE_START_TURN_LEFT)
+            {
+                if (!moveInfo.HasMovementFlag(MovementFlagModern.TurnLeft))
+                    opcode = Opcode.CMSG_MOVE_SET_FACING;
+            }
+            else
+            {
+                if (moveInfo.HasMovementFlag(MovementFlagModern.TurnLeft) &&
+                   !oldMoveInfo.HasMovementFlag(MovementFlagModern.TurnLeft))
+                    opcode = Opcode.CMSG_MOVE_START_TURN_LEFT;
+            }
+
+            if (opcode == Opcode.CMSG_MOVE_START_TURN_RIGHT)
+            {
+                if (!moveInfo.HasMovementFlag(MovementFlagModern.TurnRight))
+                    opcode = Opcode.CMSG_MOVE_SET_FACING;
+            }
+            else
+            {
+                if (moveInfo.HasMovementFlag(MovementFlagModern.TurnRight) &&
+                   !oldMoveInfo.HasMovementFlag(MovementFlagModern.TurnRight))
+                    opcode = Opcode.CMSG_MOVE_START_TURN_RIGHT;
+            }
+        }
     }
 }

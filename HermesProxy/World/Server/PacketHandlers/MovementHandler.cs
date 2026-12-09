@@ -45,9 +45,12 @@ namespace HermesProxy.World.Server
         [PacketHandler(Opcode.CMSG_MOVE_DOUBLE_JUMP)]
         void HandlePlayerMove(ClientPlayerMovement movement)
         {
+            Opcode universalOpcode = movement.GetUniversalOpcode();
+            movement.MoveInfo.ResolveMovementFlagApplicationDiscrepancies(ref universalOpcode, GetSession().GameState);
+
             GetSession().GameState.CurrentPlayerMovementInfo = movement.MoveInfo;
 
-            string opcodeName = movement.GetUniversalOpcode().ToString();
+            string opcodeName = universalOpcode.ToString();
             opcodeName = opcodeName.Replace("CMSG", "MSG");
             uint opcode = Opcodes.GetOpcodeValueForVersion(opcodeName, Framework.Settings.ServerBuild);
             if (opcode == 0)
