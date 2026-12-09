@@ -373,4 +373,22 @@ namespace HermesProxy.World.Server.Packets
 
         public byte Reason;
     }
+
+    class PetMode : ServerPacket
+    {
+        public PetMode() : base(Opcode.SMSG_PET_MODE) { }
+
+        public override void Write()
+        {
+            _worldPacket.WritePackedGuid128(PetGUID);
+            _worldPacket.WriteUInt8((byte)CommandState);
+            _worldPacket.WriteUInt8(Flag);
+            _worldPacket.WriteUInt8((byte)ReactState);
+        }
+
+        public WowGuid128 PetGUID;
+        public CommandStates CommandState;
+        public byte Flag;
+        public ReactStates ReactState;
+    }
 }

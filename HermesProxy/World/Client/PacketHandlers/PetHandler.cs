@@ -154,5 +154,17 @@ namespace HermesProxy.World.Client
             tameFailure.Reason = packet.ReadUInt8();
             SendPacketToClient(tameFailure);
         }
+
+        [PacketHandler(Opcode.SMSG_PET_MODE)]
+        void HandlePetMode(WorldPacket packet)
+        {
+            PetMode mode = new PetMode();
+            mode.PetGUID = packet.ReadGuid().To128(GetSession().GameState);
+            mode.ReactState = (ReactStates)packet.ReadUInt8();
+            mode.CommandState = (CommandStates)packet.ReadUInt8();
+            packet.ReadUInt8(); // unused
+            mode.Flag = packet.ReadUInt8();
+            SendPacketToClient(mode);
+        }
     }
 }
