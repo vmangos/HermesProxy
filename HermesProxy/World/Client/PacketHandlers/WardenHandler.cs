@@ -3326,9 +3326,10 @@ namespace HermesProxy.World.Client
 
                 ByteBuffer results = new ByteBuffer();
 
-                byte opcode = buffer.ReadUInt8();
-                while (opcode != _xor)
+                bool stop = false;
+                do
                 {
+                    byte opcode = buffer.ReadUInt8();
                     opcode ^= _xor;
                     WindowsScanType scanType = _module.GetWindowsScanType(opcode);
                     switch (scanType)
@@ -3497,7 +3498,7 @@ namespace HermesProxy.World.Client
                                     throw new ArgumentOutOfRangeException($"Unsupported address {memoryOffset} size {bytesToRead} for {scanType}.");
                                 results.WriteBool(false);
                                 results.WriteBytes(data, bytesToRead);
-                            }  
+                            }
 
                             break;
                         }
@@ -3625,12 +3626,12 @@ namespace HermesProxy.World.Client
                         }
                         default:
                         {
-                            Log.Print(LogType.Error, $"Unknown windows scan opcode {opcode}!");
-                            return;
+                            // an invalid opcode signals the end of the scan list
+                            stop = true;
+                            break;
                         }
                     }
-                    opcode = buffer.ReadUInt8();
-                }
+                } while (!stop);
 
                 ByteBuffer reply = new ByteBuffer();
                 reply.WriteUInt8((byte)WardenCMSG.CHEAT_CHECKS_RESULT);
