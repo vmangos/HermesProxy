@@ -23,6 +23,13 @@ There are 4 major components to the application:
 | 2.5.2           |
 | 2.5.3           |
 
+## Build Instructions
+
+- Install [Visual Studio 2019](https://aka.ms/vs/16/release/vs_community.exe) with the [.NET 5 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/5.0).
+- Copy all the warden `.cr` files from the [warden_modules](https://github.com/vmangos/warden_modules) repository into the `HermesProxy\WardenModules` folder.
+- Go into the `scripts` folder and run `Build_Windows.bat`.
+- Find the built project in `HermesProxy\bin\x64\Release\win-x64\publish`.
+
 ## Usage Instructions
 
 - Edit the app's config to specify the exact versions of your game client and the remote server, along with the address.
