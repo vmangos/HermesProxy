@@ -25,7 +25,6 @@ namespace Framework
         public static readonly bool DebugOutput = Conf.GetBoolean("DebugOutput", false);
         public static readonly bool ModernPacketsLog = Conf.GetBoolean("ModernPacketsLog", true);
         public static readonly bool LegacyPacketsLog = Conf.GetBoolean("LegacyPacketsLog", false);
-        public static readonly int SpellPacketSleep = Conf.GetInt("SpellPacketSleep", 100);
         public static readonly string LegacyClientPath = Conf.GetString("LegacyClientPath", "");
     }
 }
