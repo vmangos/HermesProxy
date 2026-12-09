@@ -3242,6 +3242,10 @@ namespace HermesProxy.World.Client
                 answer.Name = @"World\Kalimdor\diremaul\activedoodads\doors\diremaulsmallinstancedoor.m2";
                 answer.Result = new byte[] { 0x0d, 0xc8, 0xdb, 0x46, 0xc8, 0x55, 0x49, 0xc0, 0xff, 0x1a, 0x60, 0x0f, 0x6c, 0x23, 0x63, 0x57, 0xc3, 0x05, 0x78, 0x1a };
                 _hashFileAnswers.Add(answer);
+
+                answer.Name = @"World\KhazModan\Blackrock\PassiveDoodads\Doors\BlackRockDoorSingle.m2";
+                answer.Result = new byte[] { 0x2a, 0x43, 0x94, 0x7c, 0xa9, 0x1f, 0x92, 0xb6, 0x69, 0x8a, 0x52, 0x86, 0xa7, 0xb8, 0x83, 0xef, 0xf9, 0x67, 0xd6, 0xb4 };
+                _hashFileAnswers.Add(answer);
             }
             else if (LegacyVersion.Build == ClientVersionBuild.V1_12_2_6005)
             {
