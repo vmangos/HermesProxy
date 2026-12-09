@@ -39,7 +39,7 @@ namespace HermesProxy.World.Client
                 byte facialHair = packet.ReadUInt8();
                 char1.Customizations = CharacterCustomizations.ConvertLegacyCustomizationsToModern((Race)char1.RaceId, (Gender)char1.SexId, skin, face, hairStyle, hairColor, facialHair);
 
-                char1.ExperienceLevel = cache.Level = packet.ReadUInt8();
+                char1.ExperienceLevel = cache.Level = Math.Max((byte)1, packet.ReadUInt8());
                 if (char1.ExperienceLevel > charEnum.MaxCharacterLevel)
                     charEnum.MaxCharacterLevel = char1.ExperienceLevel;
 
