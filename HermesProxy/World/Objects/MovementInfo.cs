@@ -538,20 +538,21 @@ namespace HermesProxy.World.Objects
                 AddMovementFlag(MovementFlagModern.SplineElevation);
         }
 
-        public void ResolveMovementFlagApplicationDiscrepancies(ref Opcode opcode, GameSessionData gameState)
+        public void ResolveMovementFlagApplicationDiscrepancies(ref Opcode opcode, MovementInfo oldMoveInfo)
         {
             // The legacy clients never send a START opcode without the accompanying movement flag,
             // but the modern clients do that if you change movement while falling, because they
             // have additional PENDING flags to signal client intends to begin moving once it lands.
+
+            // We need the old state to determine if opcode needs to be changed on flag application.
+            if (oldMoveInfo == null)
+                return;
 
             // Fall end opcodes can apply any flag.
             if (opcode == Opcode.CMSG_MOVE_FALL_LAND || opcode == Opcode.CMSG_MOVE_START_SWIM)
                 return;
 
             MovementInfo moveInfo = this;
-            MovementInfo oldMoveInfo = gameState.CurrentPlayerMovementInfo;
-            if (oldMoveInfo == null)
-                return;
 
             if (opcode == Opcode.CMSG_MOVE_START_FORWARD)
             {

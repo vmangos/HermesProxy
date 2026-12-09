@@ -46,8 +46,7 @@ namespace HermesProxy.World.Server
         void HandlePlayerMove(ClientPlayerMovement movement)
         {
             Opcode universalOpcode = movement.GetUniversalOpcode();
-            movement.MoveInfo.ResolveMovementFlagApplicationDiscrepancies(ref universalOpcode, GetSession().GameState);
-
+            movement.MoveInfo.ResolveMovementFlagApplicationDiscrepancies(ref universalOpcode, GetSession().GameState.CurrentPlayerMovementInfo);
             GetSession().GameState.CurrentPlayerMovementInfo = movement.MoveInfo;
 
             string opcodeName = universalOpcode.ToString();
