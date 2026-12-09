@@ -366,6 +366,14 @@ namespace HermesProxy.World.Server
 
                 byte[] compressedData;
                 uint compressedSize = CompressPacket(data, opcode, out compressedData);
+
+                if (compressedSize == 0)
+                {
+                    Log.Print(LogType.Error, $"Failed to send packet with opcode {universalOpcode} ({(uint)opcode}) due to a compression failure. Skipping it.");
+                    _sendMutex.ReleaseMutex();
+                    return;
+                }
+
                 buffer.WriteUInt32(ZLib.adler32(0x9827D8F1, compressedData, compressedSize));
                 buffer.WriteBytes(compressedData, compressedSize);
 
@@ -411,7 +419,7 @@ namespace HermesProxy.World.Server
             _compressionStream.in_buf = uncompressedData;
 
             int z_res = ZLib.deflate(_compressionStream, 2);
-            if (z_res != 0)
+            if (z_res != 0 || _compressionStream.avail_in != 0)
             {
                 Log.Print(LogType.Error, $"Can't compress packet data (zlib: deflate) Error code: {z_res} msg: {_compressionStream.msg}");
                 return 0;
