@@ -115,7 +115,39 @@ namespace Framework.Networking
             if (!IsOpen())
                 return;
 
-            _socket.Send(data);
+            int sent = 0;
+            while (sent < data.Length)
+            {
+                if (!IsOpen())
+                {
+                    CloseSocket();
+                    return;
+                }
+
+                try
+                {
+                    int bytesSent = _socket.Send(data, sent, data.Length - sent, SocketFlags.None);
+                    if (bytesSent == 0)
+                    {
+                        Log.Print(LogType.Network, $"WorldSocket.AsyncWrite: {GetRemoteIpAddress()} sent zero bytes.");
+                        CloseSocket();
+                        return;
+                    }
+
+                    sent += bytesSent;
+                }
+                catch (SocketException ex)
+                {
+                    Log.Print(LogType.Network, $"WorldSocket.AsyncWrite: {GetRemoteIpAddress()} failed to send data: {ex.Message}");
+                    CloseSocket();
+                    return;
+                }
+                catch (ObjectDisposedException)
+                {
+                    CloseSocket();
+                    return;
+                }
+            }
         }
 
         public void CloseSocket()
