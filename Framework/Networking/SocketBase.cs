@@ -37,6 +37,7 @@ namespace Framework.Networking
 
         SocketAsyncEventArgs receiveSocketAsyncEventArgsWithCallback;
         SocketAsyncEventArgs receiveSocketAsyncEventArgs;
+        SocketReadCallback _readCallback;
 
         public delegate void SocketReadCallback(SocketAsyncEventArgs args);
 
@@ -47,6 +48,7 @@ namespace Framework.Networking
 
             receiveSocketAsyncEventArgsWithCallback = new SocketAsyncEventArgs();
             receiveSocketAsyncEventArgsWithCallback.SetBuffer(new byte[0x4000], 0, 0x4000);
+            receiveSocketAsyncEventArgsWithCallback.Completed += (sender, args) => ProcessReadWithCallbackAsync(args);
 
             receiveSocketAsyncEventArgs = new SocketAsyncEventArgs();
             receiveSocketAsyncEventArgs.SetBuffer(new byte[0x4000], 0, 0x4000);
@@ -75,10 +77,17 @@ namespace Framework.Networking
             if (!IsOpen())
                 return;
 
-            receiveSocketAsyncEventArgsWithCallback.Completed += (sender, args) => callback(args);
+            _readCallback = callback;
             receiveSocketAsyncEventArgsWithCallback.SetBuffer(0, 0x4000);
             if (!_socket.ReceiveAsync(receiveSocketAsyncEventArgsWithCallback))
-                callback(receiveSocketAsyncEventArgsWithCallback);
+                ProcessReadWithCallbackAsync(receiveSocketAsyncEventArgsWithCallback);
+        }
+
+        void ProcessReadWithCallbackAsync(SocketAsyncEventArgs args)
+        {
+            SocketReadCallback callback = _readCallback;
+            _readCallback = null;
+            callback?.Invoke(args);
         }
 
         public void AsyncRead()
