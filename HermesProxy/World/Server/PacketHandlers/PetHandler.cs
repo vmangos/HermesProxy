@@ -121,5 +121,15 @@ namespace HermesProxy.World.Server
             WorldPacket packet = new WorldPacket(Opcode.CMSG_REQUEST_PET_INFO);
             SendPacketToServer(packet);
         }
+
+        [PacketHandler(Opcode.CMSG_PET_SPELL_AUTOCAST)]
+        void HandlePetSpellAutocast(PetSpellAutocast cast)
+        {
+            WorldPacket packet = new WorldPacket(Opcode.CMSG_PET_SPELL_AUTOCAST);
+            packet.WriteGuid(cast.PetGUID.To64());
+            packet.WriteUInt32(cast.SpellID);
+            packet.WriteBool(cast.State);
+            SendPacketToServer(packet);
+        }
     }
 }
