@@ -187,17 +187,20 @@ namespace HermesProxy.World.Client
             }
         }
 
-        [PacketHandler(Opcode.SMSG_PET_CAST_FAILED, ClientVersionBuild.Zero, ClientVersionBuild.V2_0_1_6180)]
+        [PacketHandler(Opcode.SMSG_PET_CAST_FAILED)]
         void HandlePetCastFailed(WorldPacket packet)
         {
+            if (LegacyVersion.AddedInVersion(ClientVersionBuild.V3_0_2_9056))
+                packet.ReadUInt8(); // cast count
+
             uint spellId = packet.ReadUInt32();
-            var status = packet.ReadUInt8();
-            if (status != 2)
-                return;
 
             if (GetSession().GameState.CurrentClientPetCast == null ||
                 GetSession().GameState.CurrentClientPetCast.SpellId != spellId)
                 return;
+
+            if (LegacyVersion.RemovedInVersion(ClientVersionBuild.V2_0_1_6180))
+                packet.ReadUInt8(); // status, ignored by client
 
             if (!GetSession().GameState.CurrentClientPetCast.HasStarted)
             {
@@ -212,45 +215,13 @@ namespace HermesProxy.World.Client
             uint reason = packet.ReadUInt8();
             spell.Reason = LegacyVersion.ConvertSpellCastResult(reason);
             spell.CastID = GetSession().GameState.CurrentClientPetCast.ServerGUID;
+
+            if (packet.CanRead())
+                spell.FailedArg1 = packet.ReadInt32();
+            if (packet.CanRead())
+                spell.FailedArg2 = packet.ReadInt32();
+
             SendPacketToClient(spell);
-
-            foreach (var pending in GetSession().GameState.PendingClientPetCasts)
-                GetSession().InstanceSocket.SendCastRequestFailed(pending, true);
-            GetSession().GameState.PendingClientPetCasts.Clear();
-        }
-
-        [PacketHandler(Opcode.SMSG_PET_CAST_FAILED, ClientVersionBuild.V2_0_1_6180)]
-        void HandlePetCastFailedTBC(WorldPacket packet)
-        {
-            if (LegacyVersion.AddedInVersion(ClientVersionBuild.V3_0_2_9056))
-                packet.ReadUInt8(); // cast count
-
-            uint spellId = packet.ReadUInt32();
-
-            if (GetSession().GameState.CurrentClientPetCast == null ||
-                GetSession().GameState.CurrentClientPetCast.SpellId != spellId)
-                return;
-
-            if (!GetSession().GameState.CurrentClientPetCast.HasStarted)
-            {
-                SpellPrepare prepare2 = new SpellPrepare();
-                prepare2.ClientCastID = GetSession().GameState.CurrentClientPetCast.ClientGUID;
-                prepare2.ServerCastID = GetSession().GameState.CurrentClientPetCast.ServerGUID;
-                SendPacketToClient(prepare2);
-            }
-
-            PetCastFailed failed = new PetCastFailed();
-            failed.SpellID = spellId;
-            uint reason = packet.ReadUInt8();
-            failed.Reason = LegacyVersion.ConvertSpellCastResult(reason);
-            failed.CastID = GetSession().GameState.CurrentClientPetCast.ServerGUID;
-
-            if (packet.CanRead())
-                failed.FailedArg1 = packet.ReadInt32();
-            if (packet.CanRead())
-                failed.FailedArg2 = packet.ReadInt32();
-
-            SendPacketToClient(failed);
 
             foreach (var pending in GetSession().GameState.PendingClientPetCasts)
                 GetSession().InstanceSocket.SendCastRequestFailed(pending, true);
