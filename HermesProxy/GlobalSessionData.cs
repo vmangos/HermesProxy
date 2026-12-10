@@ -104,6 +104,7 @@ namespace HermesProxy
         public Dictionary<WowGuid64, ushort> ObjectSpawnCount = new Dictionary<WowGuid64, ushort>();
         public HashSet<WowGuid64> DespawnedGameObjects = new();
         public HashSet<WowGuid128> HunterPetGuids = new HashSet<WowGuid128>();
+        public Dictionary<uint, WowGuid128> PetGuidsByNumber = new Dictionary<uint, WowGuid128>();
         public Dictionary<WowGuid128, Array<ArenaTeamInspectData>> PlayerArenaTeams = new Dictionary<WowGuid128, Array<ArenaTeamInspectData>>();
         public HashSet<string> AddonPrefixes = new HashSet<string>();
         public Dictionary<byte, Dictionary<byte, int>> FlatSpellMods = new Dictionary<byte, Dictionary<byte, int>>();
@@ -517,19 +518,18 @@ namespace HermesProxy
                     existing[i] = (uint)gems[i];
             }
         }
+        public void StorePetNumber(uint petNumber, WowGuid128 guid)
+        {
+            if (PetGuidsByNumber.ContainsKey(petNumber))
+                PetGuidsByNumber[petNumber] = guid;
+            else
+                PetGuidsByNumber.Add(petNumber, guid);
+        }
         public WowGuid128 GetPetGuidByNumber(uint petNumber)
         {
-            ObjectCacheMutex.WaitOne();
-            foreach (var itr in ObjectCacheModern)
-            {
-                if (itr.Key.GetHighType() == HighGuidType.Pet &&
-                    itr.Key.GetEntry() == petNumber)
-                {
-                    ObjectCacheMutex.ReleaseMutex();
-                    return itr.Key;
-                }  
-            }
-            ObjectCacheMutex.ReleaseMutex();
+            WowGuid128 guid;
+            if (PetGuidsByNumber.TryGetValue(petNumber, out guid))
+                return guid;
             return null;
         }
         public void StoreOriginalObjectType(WowGuid128 guid, ObjectType type)
