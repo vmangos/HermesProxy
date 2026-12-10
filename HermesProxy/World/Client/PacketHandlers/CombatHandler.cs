@@ -144,6 +144,9 @@ namespace HermesProxy.World.Client
             reaction.UnitGUID = packet.ReadGuid().To128(GetSession().GameState);
             reaction.Reaction = packet.ReadUInt32();
             SendPacketToClient(reaction);
+
+            if (reaction.Reaction == 2)
+                GetSession().GameState.RecentCreatureAggroData.Add((packet.GetReceivedTime(), reaction.UnitGUID));
         }
         [PacketHandler(Opcode.SMSG_PARTY_KILL_LOG)]
         void HandlePartyKillLog(WorldPacket packet)

@@ -1,4 +1,5 @@
-﻿using HermesProxy.Auth;
+﻿using Framework.Collections;
+using HermesProxy.Auth;
 using HermesProxy.World;
 using HermesProxy.World.Client;
 using HermesProxy.World.Enums;
@@ -77,6 +78,7 @@ namespace HermesProxy
         public List<ClientCastRequest> PendingClientPetCasts = new List<ClientCastRequest>();
         public WowGuid64 LastLootTargetGuid;
         public WowGuid128 LastGuildQueryGuid;
+        public CircularBuffer<(long, WowGuid128)> RecentCreatureAggroData = new CircularBuffer<(long, WowGuid128)>(10);
         public List<int> ActionButtons = new();
         public Dictionary<WowGuid128, Dictionary<byte, int>> UnitAuraDurationUpdateTime = new();
         public Dictionary<WowGuid128, Dictionary<byte, int>> UnitAuraDurationLeft = new();
@@ -114,6 +116,15 @@ namespace HermesProxy
         public HashSet<uint> RequestedItemHotfixes = new HashSet<uint>();
         public HashSet<uint> RequestedItemSparseHotfixes = new HashSet<uint>();
 
+        public bool HasRecentCreatureAggro(WowGuid128 guid, long aggroTimeMs)
+        {
+            foreach (var pair in RecentCreatureAggroData)
+            {
+                if (guid == pair.Item2 && (aggroTimeMs - pair.Item1) < 1000)
+                    return true;
+            }
+            return false;
+        }
         public uint GetCurrentGroupSize()
         {
             var group = GetCurrentGroup();

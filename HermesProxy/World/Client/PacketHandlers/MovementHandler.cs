@@ -482,16 +482,18 @@ namespace HermesProxy.World.Client
                 hasTrajectory = false;
                 hasCatmullRom = splineFlags.HasAnyFlag(SplineFlagVanilla.Flying);
                 hasTaxiFlightFlags = splineFlags == (SplineFlagVanilla.Runmode | SplineFlagVanilla.Flying);
-
-                if ((splineFlags & ~SplineFlagVanilla.Runmode) != 0) // Default spline flags used by Vanilla and TBC servers
+                
+                if ((splineFlags & ~SplineFlagVanilla.Runmode) == 0) // Default spline flags used by Vanilla and TBC servers
                 {
                     moveSpline.SplineFlags = SplineFlagModern.Unknown5;
                     UnitFlagsVanilla unitFlags = (UnitFlagsVanilla)GetSession().GameState.GetLegacyFieldValueUInt32(guid, UnitField.UNIT_FIELD_FLAGS);
                     if (unitFlags.HasFlag(UnitFlagsVanilla.CanSwim))
                         moveSpline.SplineFlags |= SplineFlagModern.CanSwim;
                     if (type == SplineTypeLegacy.Normal && !unitFlags.HasFlag(UnitFlagsVanilla.PlayerControlled) &&
-                        !unitFlags.HasFlag(UnitFlagsVanilla.InCombat) && !unitFlags.HasFlag(UnitFlagsVanilla.PetInCombat))
+                        !unitFlags.HasFlag(UnitFlagsVanilla.InCombat) && !unitFlags.HasFlag(UnitFlagsVanilla.PetInCombat) &&
+                        !GetSession().GameState.HasRecentCreatureAggro(guid, packet.GetReceivedTime()))
                         moveSpline.SplineFlags |= SplineFlagModern.Steering | SplineFlagModern.Unknown10;
+
                 }
                 else
                     moveSpline.SplineFlags = splineFlags.CastFlags<SplineFlagModern>();
@@ -504,14 +506,15 @@ namespace HermesProxy.World.Client
                 hasCatmullRom = splineFlags.HasAnyFlag(SplineFlagTBC.Flying);
                 hasTaxiFlightFlags = splineFlags == (SplineFlagTBC.Runmode | SplineFlagTBC.Flying);
 
-                if ((splineFlags & ~SplineFlagTBC.Runmode) != 0) // Default spline flags used by Vanilla and TBC servers
+                if ((splineFlags & ~SplineFlagTBC.Runmode) == 0) // Default spline flags used by Vanilla and TBC servers
                 {
                     moveSpline.SplineFlags = SplineFlagModern.Unknown5;
                     UnitFlags unitFlags = (UnitFlags)GetSession().GameState.GetLegacyFieldValueUInt32(guid, UnitField.UNIT_FIELD_FLAGS);
                     if (unitFlags.HasFlag(UnitFlags.CanSwim))
                         moveSpline.SplineFlags |= SplineFlagModern.CanSwim;
                     if (type == SplineTypeLegacy.Normal && !unitFlags.HasFlag(UnitFlags.PlayerControlled) &&
-                        !unitFlags.HasFlag(UnitFlags.InCombat) && !unitFlags.HasFlag(UnitFlags.PetInCombat))
+                        !unitFlags.HasFlag(UnitFlags.InCombat) && !unitFlags.HasFlag(UnitFlags.PetInCombat) &&
+                        !GetSession().GameState.HasRecentCreatureAggro(guid, packet.GetReceivedTime()))
                         moveSpline.SplineFlags |= SplineFlagModern.Steering | SplineFlagModern.Unknown10;
                 }
                 else
