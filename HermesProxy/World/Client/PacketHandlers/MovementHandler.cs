@@ -493,7 +493,6 @@ namespace HermesProxy.World.Client
                         !unitFlags.HasFlag(UnitFlagsVanilla.InCombat) && !unitFlags.HasFlag(UnitFlagsVanilla.PetInCombat) &&
                         !GetSession().GameState.HasRecentCreatureAggro(guid, packet.GetReceivedTime()))
                         moveSpline.SplineFlags |= SplineFlagModern.Steering | SplineFlagModern.Unknown10;
-
                 }
                 else
                     moveSpline.SplineFlags = splineFlags.CastFlags<SplineFlagModern>();
