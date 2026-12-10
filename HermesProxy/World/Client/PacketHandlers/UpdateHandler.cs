@@ -2070,7 +2070,7 @@ namespace HermesProxy.World.Client
                                 updateData.PlayerData.VisibleItems[i].ItemID = updates[itemIdIndex].Int32Value;
                             if (updates.ContainsKey(tempEnchantIndex))
                                 updateData.PlayerData.VisibleItems[i].ItemVisual = (ushort)GameData.GetItemEnchantVisual(updates[tempEnchantIndex].UInt32Value);
-                            else if (updates.ContainsKey(permEnchantIndex))
+                            if (updates.ContainsKey(permEnchantIndex) && (!updates.ContainsKey(tempEnchantIndex) || updateData.PlayerData.VisibleItems[i].ItemVisual == 0))
                                 updateData.PlayerData.VisibleItems[i].ItemVisual = (ushort)GameData.GetItemEnchantVisual(updates[permEnchantIndex].UInt32Value);
                         }
                     }
@@ -2085,6 +2085,21 @@ namespace HermesProxy.World.Client
                         {
                             updateData.PlayerData.VisibleItems[i] = new VisibleItem();
                             updateData.PlayerData.VisibleItems[i].ItemID = updates[PLAYER_VISIBLE_ITEM_1_ENTRYID + i * offset].Int32Value;
+                        }
+                    }
+                }
+                int PLAYER_VISIBLE_ITEM_1_ENCHANTMENT = LegacyVersion.GetUpdateField(PlayerField.PLAYER_VISIBLE_ITEM_1_ENCHANTMENT);
+                if (PLAYER_VISIBLE_ITEM_1_ENCHANTMENT >= 0) // wotlk
+                {
+                    int offset = 2;
+                    for (int i = 0; i < 19; i++)
+                    {
+                        int enchantIndex = PLAYER_VISIBLE_ITEM_1_ENCHANTMENT + i * offset;
+                        if (updateData.PlayerData.VisibleItems[i] != null && updateMaskArray[enchantIndex])
+                        {
+                            ushort permEnchant = (ushort)GameData.GetItemEnchantVisual(updates[enchantIndex].UInt32Value & 0xFFFF);
+                            ushort tempEnchant = (ushort)GameData.GetItemEnchantVisual((updates[enchantIndex].UInt32Value >> 16) & 0xFFFF);
+                            updateData.PlayerData.VisibleItems[i].ItemVisual = tempEnchant != 0 ? tempEnchant : permEnchant;
                         }
                     }
                 }

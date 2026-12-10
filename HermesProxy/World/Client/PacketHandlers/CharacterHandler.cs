@@ -381,6 +381,7 @@ namespace HermesProxy.World.Client
                 int PLAYER_VISIBLE_ITEM_1_0 = LegacyVersion.GetUpdateField(PlayerField.PLAYER_VISIBLE_ITEM_1_0);
                 if (PLAYER_VISIBLE_ITEM_1_0 >= 0) // vanilla and tbc
                 {
+                    int PLAYER_VISIBLE_ITEM_1_PROPERTIES = LegacyVersion.GetUpdateField(PlayerField.PLAYER_VISIBLE_ITEM_1_PROPERTIES);
                     byte offset = (byte)(LegacyVersion.AddedInVersion(ClientVersionBuild.V2_0_1_6180) ? 16 : 12);
                     for (byte i = 0; i < 19; i++)
                     {
@@ -392,6 +393,56 @@ namespace HermesProxy.World.Client
                                 InspectItemData itemData = new InspectItemData();
                                 itemData.Index = i;
                                 itemData.Item.ItemID = itemId;
+
+                                for (byte j = 0; j < 2; j++)
+                                {
+                                    if (updates.ContainsKey(PLAYER_VISIBLE_ITEM_1_0 + j + 1 + i * offset))
+                                    {
+                                        uint enchantId = updates[PLAYER_VISIBLE_ITEM_1_0 + j + 1 + i * offset].UInt32Value;
+                                        if (enchantId != 0)
+                                        {
+                                            InspectEnchantData enchantData;
+                                            enchantData.Id = enchantId;
+                                            enchantData.Index = j;
+                                            itemData.Enchants.Add(enchantData);
+                                        }
+                                    }
+                                }
+
+                                if (PLAYER_VISIBLE_ITEM_1_PROPERTIES >= 0)
+                                {
+                                    if (updates.ContainsKey(PLAYER_VISIBLE_ITEM_1_PROPERTIES + i * offset))
+                                    {
+                                        uint randomProperty = updates[PLAYER_VISIBLE_ITEM_1_PROPERTIES + i * offset].UInt32Value;
+                                        if (randomProperty != 0)
+                                            itemData.Item.RandomPropertiesID = randomProperty;
+                                    }
+                                    if (updates.ContainsKey(PLAYER_VISIBLE_ITEM_1_PROPERTIES + 1 + i * offset))
+                                    {
+                                        uint suffixFactor = updates[PLAYER_VISIBLE_ITEM_1_PROPERTIES + 1 + i * offset].UInt32Value;
+                                        if (suffixFactor != 0)
+                                            itemData.Item.RandomPropertiesSeed = suffixFactor;
+                                    }
+                                }
+
+                                if (LegacyVersion.AddedInVersion(ClientVersionBuild.V2_0_1_6180))
+                                {
+                                    for (byte j = 0; j < 3; j++)
+                                    {
+                                        if (updates.ContainsKey(PLAYER_VISIBLE_ITEM_1_0 + j + 3 + i * offset))
+                                        {
+                                            uint gem = updates[PLAYER_VISIBLE_ITEM_1_0 + j + 3 + i * offset].UInt32Value;
+                                            if (gem != 0)
+                                            {
+                                                ItemGemData gemData = new();
+                                                gemData.Item.ItemID = GameData.GetGemFromEnchantId(gem);
+                                                gemData.Slot = j;
+                                                itemData.Gems.Add(gemData);
+                                            }
+                                        }
+                                    }
+                                }
+
                                 inspect.DisplayInfo.Items.Add(itemData);
                             }
                         }
@@ -400,6 +451,7 @@ namespace HermesProxy.World.Client
                 int PLAYER_VISIBLE_ITEM_1_ENTRYID = LegacyVersion.GetUpdateField(PlayerField.PLAYER_VISIBLE_ITEM_1_ENTRYID);
                 if (PLAYER_VISIBLE_ITEM_1_ENTRYID >= 0) // wotlk
                 {
+                    int PLAYER_VISIBLE_ITEM_1_ENCHANTMENT = LegacyVersion.GetUpdateField(PlayerField.PLAYER_VISIBLE_ITEM_1_ENCHANTMENT);
                     int offset = 2;
                     for (byte i = 0; i < 19; i++)
                     {
@@ -411,6 +463,28 @@ namespace HermesProxy.World.Client
                                 InspectItemData itemData = new InspectItemData();
                                 itemData.Index = i;
                                 itemData.Item.ItemID = itemId;
+
+                                if (PLAYER_VISIBLE_ITEM_1_ENCHANTMENT >= 0)
+                                {
+                                    ushort permEnchant = (ushort)(updates[PLAYER_VISIBLE_ITEM_1_ENCHANTMENT + i * offset].UInt32Value & 0xFFFF);
+                                    ushort tempEnchant = (ushort)((updates[PLAYER_VISIBLE_ITEM_1_ENCHANTMENT + i * offset].UInt32Value >> 16) & 0xFFFF);
+
+                                    if (permEnchant != 0)
+                                    {
+                                        InspectEnchantData enchantData;
+                                        enchantData.Id = permEnchant;
+                                        enchantData.Index = 0;
+                                        itemData.Enchants.Add(enchantData);
+                                    }
+                                    if (tempEnchant != 0)
+                                    {
+                                        InspectEnchantData enchantData;
+                                        enchantData.Id = tempEnchant;
+                                        enchantData.Index = 1;
+                                        itemData.Enchants.Add(enchantData);
+                                    }
+                                }
+
                                 inspect.DisplayInfo.Items.Add(itemData);
                             }
                         }
@@ -429,15 +503,28 @@ namespace HermesProxy.World.Client
                 }
             }
 
-            // TODO: format seems to be different in new client
             if (packet.GetUniversalOpcode(false) == Opcode.SMSG_INSPECT_TALENT)
             {
                 uint talentsCount = packet.ReadUInt32();
+                byte[] buffer = new byte[talentsCount];
                 for (uint i = 0; i < talentsCount; i++)
+                    buffer[i] = packet.ReadUInt8();
+
+                // convert old format to new format
+                inspect.Talents.Resize(25);
+                int positions = inspect.Talents.Count * 8;
+                for (int i = 0; i < buffer.Length; i++)
                 {
-                    byte talent = packet.ReadUInt8();
-                    if (i < 25)
-                        inspect.Talents.Add(talent);
+                    int packed = buffer[i] & 0x7F;
+                    while (packed != 0)
+                    {
+                        int position = i * 7 + System.Numerics.BitOperations.TrailingZeroCount(packed);
+                        if (position >= positions)
+                            return;
+
+                        inspect.Talents[position >> 3] |= (byte)(1 << (position & 7));
+                        packed &= packed - 1;
+                    }
                 }
             }
 
