@@ -767,7 +767,7 @@ namespace HermesProxy
             }
         }
 
-        public static uint GetGameObjectStateAnimId()
+        public static uint GetDefaultStateAnimId()
         {
             if (IsVersion(1, 14, 0) || IsVersion(2, 5, 2))
                 return 1556;

@@ -139,7 +139,7 @@ namespace HermesProxy.World.Server.Packets
                 if (GameObjectData.ParentRotation[3] == null)
                     GameObjectData.ParentRotation[3] = 1;
                 if (GameObjectData.StateAnimID == null)
-                    GameObjectData.StateAnimID = ModernVersion.GetGameObjectStateAnimId();
+                    GameObjectData.StateAnimID = ModernVersion.GetDefaultStateAnimId();
                 if (Guid.GetHighType() == HighGuidType.Transport)
                 {
                     uint period = GameData.GetTransportPeriod((uint)ObjectData.EntryID);
@@ -205,6 +205,8 @@ namespace HermesProxy.World.Server.Packets
                 if (UnitData.ChannelObject == null &&
                     Guid == GlobalSession.GameState.CurrentPlayerGuid)
                     UnitData.ChannelObject = WowGuid128.Empty;
+                if (UnitData.StateAnimID == null)
+                    UnitData.StateAnimID = ModernVersion.GetDefaultStateAnimId();
             }
             if (PlayerData != null)
             {
