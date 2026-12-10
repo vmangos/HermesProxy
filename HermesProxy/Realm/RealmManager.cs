@@ -82,7 +82,7 @@ public class RealmManager
             existingRealms[p.Key] = p.Value.Name;
 
         var realm = new Realm();
-        realm.Name = name;
+        realm.SetName(name);
         realm.ExternalAddress = IPAddress.Parse(externalAddress);
 
         realm.Port = port;
