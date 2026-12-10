@@ -1010,6 +1010,19 @@ namespace HermesProxy.World.Client
             if (!packet.CanRead())
                 return;
 
+            ReadExtraAuraInfo(packet, guid);
+        }
+
+        [PacketHandler(Opcode.SMSG_INIT_EXTRA_AURA_INFO)]
+        void HandleInitExtraAuraInfo(WorldPacket packet)
+        {
+            WowGuid128 guid = packet.ReadPackedGuid().To128(GetSession().GameState);
+            while (packet.CanRead())
+                ReadExtraAuraInfo(packet, guid);
+        }
+
+        private void ReadExtraAuraInfo(WorldPacket packet, WowGuid128 guid)
+        {
             byte slot = packet.ReadUInt8();
             uint spellId = packet.ReadUInt32();
             int durationFull = packet.ReadInt32();
