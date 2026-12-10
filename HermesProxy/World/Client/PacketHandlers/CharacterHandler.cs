@@ -520,7 +520,7 @@ namespace HermesProxy.World.Client
                     {
                         int position = i * 7 + System.Numerics.BitOperations.TrailingZeroCount(packed);
                         if (position >= positions)
-                            return;
+                            break;
 
                         inspect.Talents[position >> 3] |= (byte)(1 << (position & 7));
                         packed &= packed - 1;
