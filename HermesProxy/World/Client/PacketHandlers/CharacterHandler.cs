@@ -473,14 +473,14 @@ namespace HermesProxy.World.Client
                                     {
                                         InspectEnchantData enchantData;
                                         enchantData.Id = permEnchant;
-                                        enchantData.Index = 0;
+                                        enchantData.Index = (byte)Enums.WotLK.EnchantmentSlot.Perm;
                                         itemData.Enchants.Add(enchantData);
                                     }
                                     if (tempEnchant != 0)
                                     {
                                         InspectEnchantData enchantData;
                                         enchantData.Id = tempEnchant;
-                                        enchantData.Index = 1;
+                                        enchantData.Index = (byte)Enums.WotLK.EnchantmentSlot.Temp;
                                         itemData.Enchants.Add(enchantData);
                                     }
                                 }
