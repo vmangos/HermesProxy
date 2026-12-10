@@ -1340,7 +1340,7 @@ namespace HermesProxy.World.Server.Packets
         public override void Write()
         {
             _worldPacket.WritePackedGuid128(VictimGUID);
-            _worldPacket.WritePackedGuid128(CasterGUID);
+            _worldPacket.WritePackedGuid128(AttackerGUID);
             _worldPacket.WriteUInt32(SpellID);
             _worldPacket.WriteInt32(Damage);
             _worldPacket.WriteInt32(OriginalDamage);
@@ -1356,7 +1356,7 @@ namespace HermesProxy.World.Server.Packets
         }
 
         public WowGuid128 VictimGUID;
-        public WowGuid128 CasterGUID;
+        public WowGuid128 AttackerGUID;
         public uint SpellID;
         public int Damage;
         public int OriginalDamage;

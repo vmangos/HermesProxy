@@ -33,6 +33,7 @@ namespace HermesProxy.World
         public static HashSet<uint> DispellSpells = new HashSet<uint>();
         public static HashSet<uint> StackableAuras = new HashSet<uint>();
         public static HashSet<uint> MountAuras = new HashSet<uint>();
+        public static HashSet<uint> DamageShieldAuras = new HashSet<uint>();
         public static HashSet<uint> NextMeleeSpells = new HashSet<uint>();
         public static HashSet<uint> AutoRepeatSpells = new HashSet<uint>();
         public static HashSet<uint> AuraSpells = new HashSet<uint>();
@@ -380,6 +381,7 @@ namespace HermesProxy.World
             LoadDispellSpells();
             LoadStackableAuras();
             LoadMountAuras();
+            LoadDamageShieldAuras();
             LoadMeleeSpells();
             LoadAutoRepeatSpells();
             LoadAuraSpells();
@@ -1058,6 +1060,32 @@ namespace HermesProxy.World
 
                     uint spellId = UInt32.Parse(fields[0]);
                     MountAuras.Add(spellId);
+                }
+            }
+        }
+
+        public static void LoadDamageShieldAuras()
+        {
+            if (LegacyVersion.ExpansionVersion > 1)
+                return;
+
+            var path = Path.Combine("CSV", $"DamageShieldAuras.csv");
+            using (TextFieldParser csvParser = new TextFieldParser(path))
+            {
+                csvParser.CommentTokens = new string[] { "#" };
+                csvParser.SetDelimiters(new string[] { "," });
+                csvParser.HasFieldsEnclosedInQuotes = false;
+
+                // Skip the row with the column names
+                csvParser.ReadLine();
+
+                while (!csvParser.EndOfData)
+                {
+                    // Read current line fields, pointer moves to the next line.
+                    string[] fields = csvParser.ReadFields();
+
+                    uint spellId = UInt32.Parse(fields[0]);
+                    DamageShieldAuras.Add(spellId);
                 }
             }
         }

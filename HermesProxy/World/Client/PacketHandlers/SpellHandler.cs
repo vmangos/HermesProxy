@@ -874,13 +874,39 @@ namespace HermesProxy.World.Client
         void HandleSpellDamageShield(WorldPacket packet)
         {
             SpellDamageShield spell = new();
-            spell.VictimGUID = packet.ReadGuid().To128(GetSession().GameState);
-            spell.CasterGUID = packet.ReadGuid().To128(GetSession().GameState);
+            spell.VictimGUID = packet.ReadGuid().To128(GetSession().GameState); // who was hit with melee
+            spell.AttackerGUID = packet.ReadGuid().To128(GetSession().GameState); // who was hit by damage shield
 
             if (LegacyVersion.AddedInVersion(ClientVersionBuild.V2_0_1_6180))
                 spell.SpellID = packet.ReadUInt32();
             else
-                spell.SpellID = 7294; // Retribution Aura
+            {
+                // search update fields for the damage shield aura
+                var updateFields = GetSession().GameState.GetCachedObjectFieldsLegacy(spell.VictimGUID);
+                if (updateFields != null)
+                {
+                    int UNIT_FIELD_AURA = LegacyVersion.GetUpdateField(UnitField.UNIT_FIELD_AURA);
+                    if (UNIT_FIELD_AURA >= 0)
+                    {
+                        int aurasCount = LegacyVersion.GetAuraSlotsCount();
+                        for (byte i = 0; i < aurasCount; i++)
+                        {
+                            if (updateFields.ContainsKey(UNIT_FIELD_AURA + i))
+                            {
+                                uint spellId = updateFields[UNIT_FIELD_AURA + i].UInt32Value;
+                                if (spellId != 0 && GameData.DamageShieldAuras.Contains(spellId))
+                                {
+                                    spell.SpellID = spellId;
+                                    break;
+                                }
+                            }
+                        }
+                    }    
+                }
+
+                if (spell.SpellID == 0)
+                    spell.SpellID = 7294; // Retribution Aura
+            }
 
             spell.Damage = packet.ReadInt32();
             spell.OriginalDamage = spell.Damage;
