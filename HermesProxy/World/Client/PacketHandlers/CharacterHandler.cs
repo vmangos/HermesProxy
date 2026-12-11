@@ -96,6 +96,7 @@ namespace HermesProxy.World.Client
                 char1.ExpansionChosen = true;
                 charEnum.Characters.Add(char1);
             }
+            GetSession().AccountDataMgr.LoadCharEnumOrder(charEnum.Characters);
             GetSession().GameState.OwnCharacters = charEnum.Characters;
 
             charEnum.RaceUnlockData.Add(new EnumCharactersResult.RaceUnlock(1, true, false, false));

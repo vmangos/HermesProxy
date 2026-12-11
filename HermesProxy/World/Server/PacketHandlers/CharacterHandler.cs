@@ -253,5 +253,11 @@ namespace HermesProxy.World.Server
             packet.WriteCString(rename.NewName);
             SendPacketToServer(packet);
         }
+
+        [PacketHandler(Opcode.CMSG_REORDER_CHARACTERS)]
+        void HandleReorderCharacters(ReorderCharacters reorder)
+        {
+            GetSession().AccountDataMgr.SaveCharEnumOrder(reorder.CharEnumOrder);
+        }
     }
 }

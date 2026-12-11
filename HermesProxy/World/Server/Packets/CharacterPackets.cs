@@ -1142,4 +1142,18 @@ namespace HermesProxy.World.Server.Packets
         public byte Result = 0;
         public WowGuid128 Guid;
     }
+
+    public class ReorderCharacters : ClientPacket
+    {
+        public ReorderCharacters(WorldPacket packet) : base(packet) { }
+
+        public override void Read()
+        {
+            uint count = _worldPacket.ReadBits<uint>(9);
+            for (uint i = 0; i < count; i++)
+                CharEnumOrder.Add(_worldPacket.ReadPackedGuid128(), _worldPacket.ReadUInt8());
+        }
+
+        public Dictionary<WowGuid128, byte> CharEnumOrder = new Dictionary<WowGuid128, byte>();
+    }
 }

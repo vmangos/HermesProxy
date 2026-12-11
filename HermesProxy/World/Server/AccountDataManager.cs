@@ -164,5 +164,81 @@ namespace HermesProxy.World.Server
                 writer.Write(data);
             }
         }
+
+        private Dictionary<WowGuid128, byte> LoadCharEnumOrderList()
+        {
+            string fileName = GetAccountDataDirectory();
+            fileName = Path.Combine(fileName, "char-enum-order.bin");
+
+            Dictionary<WowGuid128, byte> dict = new Dictionary<WowGuid128, byte>();
+            if (File.Exists(fileName))
+            {
+                using (FileStream file = File.OpenRead(fileName))
+                {
+                    using (BinaryReader reader = new BinaryReader(file))
+                    {
+                        while (reader.BaseStream.Position < reader.BaseStream.Length)
+                        {
+                            ulong guidLow = reader.ReadUInt64();
+                            ulong guidHigh = reader.ReadUInt64();
+                            WowGuid128 guid = new WowGuid128(guidHigh, guidLow);
+                            byte order = reader.ReadByte();
+                            dict.Add(guid, order);
+                        }
+                    }
+                }
+            }
+
+            return dict;
+        }
+
+        private void SaveCharEnumOrderList(Dictionary<WowGuid128, byte> dict)
+        {
+            string fileName = GetAccountDataDirectory();
+            fileName = Path.Combine(fileName, "char-enum-order.bin");
+
+            using (BinaryWriter writer = new BinaryWriter(File.Open(fileName, FileMode.Create)))
+            {
+                foreach (var itr in dict)
+                {
+                    writer.Write(itr.Key.GetLowValue());
+                    writer.Write(itr.Key.GetHighValue());
+                    writer.Write(itr.Value);
+                }
+            }
+        }
+
+        public void LoadCharEnumOrder(List<Packets.EnumCharactersResult.CharacterInfo> characterList)
+        {
+            Dictionary<WowGuid128, byte> savedOrder = LoadCharEnumOrderList();
+
+            var existingGuids = characterList.Select(c => c.Guid).ToHashSet();
+
+            foreach (var guid in savedOrder.Keys.ToList())
+            {
+                if (!existingGuids.Contains(guid))
+                    savedOrder.Remove(guid);
+            }
+
+            foreach (var character in characterList)
+            {
+                if (savedOrder.TryGetValue(character.Guid, out byte position))
+                    character.ListPosition = position;
+                else
+                    savedOrder.Add(character.Guid, character.ListPosition);
+            }
+
+            SaveCharEnumOrderList(savedOrder);
+        }
+
+        public void SaveCharEnumOrder(Dictionary<WowGuid128, byte> clientOrder)
+        {
+            Dictionary<WowGuid128, byte> savedOrder = LoadCharEnumOrderList();
+
+            foreach (var itr in clientOrder)
+                savedOrder[itr.Key] = itr.Value;
+
+            SaveCharEnumOrderList(savedOrder);
+        }
     }
 }
