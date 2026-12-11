@@ -166,6 +166,23 @@ namespace HermesProxy.World.Server
             {
                 foreach (var item in auction.Items)
                 {
+                    // Prevent accidentally selling wrong stack amount.
+                    uint currentStackSize = GetSession().GameState.GetLegacyFieldValueUInt32(item.Guid, ItemField.ITEM_FIELD_STACK_COUNT);
+                    if (currentStackSize != 0 && currentStackSize != item.UseCount)
+                    {
+                        AuctionCommandResult error = new AuctionCommandResult();
+                        error.AuctionID = 0;
+                        error.Command = AuctionHouseAction.Sell;
+                        error.ErrorCode = AuctionHouseError.Inventory;
+                        error.BagResult = InventoryResult.SplitFailed;
+                        SendPacket(error);
+
+                        ChatPkt chat = new ChatPkt(GetSession(), ChatMessageTypeModern.System, "Cannot sell item because stack size doesn't match.");
+                        SendPacket(chat);
+
+                        continue;
+                    }
+
                     WorldPacket packet = new WorldPacket(Opcode.CMSG_AUCTION_SELL_ITEM);
                     packet.WriteGuid(auction.Auctioneer.To64());
                     packet.WriteGuid(item.Guid.To64());
