@@ -103,7 +103,7 @@ namespace HermesProxy.World.Client
                         WorldPacket query = new WorldPacket(Opcode.CMSG_ITEM_TEXT_QUERY);
                         query.WriteUInt32(mail.ItemTextId);
                         query.WriteInt32(mail.MailID);
-                        query.WriteUInt32(0); // unk
+                        query.WriteUInt32(0x70000000); // high guid of mail
                         SendPacket(query);
                     }
                 }
