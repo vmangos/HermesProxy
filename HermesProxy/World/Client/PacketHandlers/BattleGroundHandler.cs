@@ -197,7 +197,7 @@ namespace HermesProxy.World.Client
                 }
 
                 hdr.InstanceID = packet.ReadUInt32();
-                hdr.IsArena = packet.ReadBool();
+                hdr.RegisteredMatch = packet.ReadBool();
                 BattleGroundStatus status = (BattleGroundStatus)packet.ReadUInt32();
                 switch (status)
                 {

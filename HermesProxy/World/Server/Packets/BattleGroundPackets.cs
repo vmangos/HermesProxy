@@ -165,10 +165,12 @@ namespace HermesProxy.World.Server.Packets
             foreach (ulong bgId in BattlefieldListIDs)
             {
                 ulong queueID = bgId | 0x1F10000000000000;
+                if (RegisteredMatch) // flag as rated
+                    queueID = queueID | 0x2110000;
                 data.WriteUInt64(queueID);
             }
 
-            data.WriteBit(IsArena);
+            data.WriteBit(RegisteredMatch);
             data.WriteBit(TournamentRules);
             data.FlushBits();
         }
@@ -179,7 +181,7 @@ namespace HermesProxy.World.Server.Packets
         public byte RangeMax = 70;
         public byte ArenaTeamSize;
         public uint InstanceID;
-        public bool IsArena;
+        public bool RegisteredMatch;
         public bool TournamentRules;
     }
 
