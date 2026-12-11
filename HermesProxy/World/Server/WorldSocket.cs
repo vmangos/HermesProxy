@@ -214,9 +214,7 @@ namespace HermesProxy.World.Server
                 _headerBuffer.Reset();
                 if (result != ReadDataHandlerResult.Ok)
                 {
-                    if (result != ReadDataHandlerResult.WaitingForQuery)
-                        CloseSocket();
-
+                    CloseSocket();
                     return;
                 }
             }
@@ -271,12 +269,12 @@ namespace HermesProxy.World.Server
                     AuthSession authSession = new(packet);
                     authSession.Read();
                     HandleAuthSession(authSession);
-                    return ReadDataHandlerResult.WaitingForQuery;
+                    break;
                 case Opcode.CMSG_AUTH_CONTINUED_SESSION:
                     AuthContinuedSession authContinuedSession = new(packet);
                     authContinuedSession.Read();
                     HandleAuthContinuedSession(authContinuedSession);
-                    return ReadDataHandlerResult.WaitingForQuery;
+                    break;
                 case Opcode.CMSG_KEEP_ALIVE:
                     break;
                 case Opcode.CMSG_LOG_DISCONNECT:
@@ -537,7 +535,6 @@ namespace HermesProxy.World.Server
             }
 
             SendPacket(new EnterEncryptedMode(_encryptKey, true));
-            AsyncRead();
         }
 
         public struct ConnectToKey
@@ -607,7 +604,6 @@ namespace HermesProxy.World.Server
             Buffer.BlockCopy(encryptKeyGen.Digest, 0, _encryptKey, 0, 16);
 
             SendPacket(new EnterEncryptedMode(_encryptKey, true));
-            AsyncRead();
         }
 
         public void SendConnectToInstance(ConnectToSerial serial)
@@ -1128,7 +1124,6 @@ namespace HermesProxy.World.Server
     enum ReadDataHandlerResult
     {
         Ok = 0,
-        Error = 1,
-        WaitingForQuery = 2
+        Error = 1
     }
 }
