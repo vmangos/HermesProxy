@@ -82,7 +82,7 @@ namespace HermesProxy.World.Client
             if (hitInfo.HasAnyFlag(HitInfo.RageGain))
                 attack.RageGained = packet.ReadInt32();
 
-            if (hitInfo.HasAnyFlag(HitInfo.Unk0))
+            if (hitInfo.HasAnyFlag(HitInfo.Debug))
             {
                 attack.UnkState = new();
                 attack.UnkState.State1 = packet.ReadUInt32();

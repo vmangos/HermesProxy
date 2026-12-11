@@ -16,7 +16,7 @@ namespace HermesProxy.World.Enums
         PlayerControlled    = 0x00000008,           // players, pets, totems, guardians, companions, charms, any units associated with players
         PetRename           = 0x00000010,           // Old pet rename: moved to UNIT_FIELD_BYTES_2,2 in TBC+
         PetAbandon          = 0x00000020,           // Old pet abandon: moved to UNIT_FIELD_BYTES_2,2 in TBC+
-        Unk6                = 0x00000040,
+        PlusMob             = 0x00000040,
         NotAttackable1      = 0x00000080,           // ?? (UNIT_FLAG_PLAYER_CONTROLLED | UNIT_FLAG_NOT_ATTACKABLE_1) is NON_PVP_ATTACKABLE
         ImmuneToPc          = 0x00000100,           // Target is immune to players
         ImmuneToNpc         = 0x00000200,           // Target is immune to creatures
@@ -38,8 +38,8 @@ namespace HermesProxy.World.Enums
         NotSelectable       = 0x02000000,
         Skinnable           = 0x04000000,
         AurasVisible        = 0x08000000,           // magic detect
-        Unk28               = 0x10000000,
-        PreventAnim         = 0x20000000,           // Prevent automatically playing emotes from parsing chat text, for example "lol" in /say, ending message with ? or !, or using /yell
+        NoLootAnim          = 0x10000000,
+        NoEmoteAnim         = 0x20000000,           // Prevent automatically playing emotes from parsing chat text, for example "lol" in /say, ending message with ? or !, or using /yell
         Sheathe             = 0x40000000,
         Immune              = 0x80000000,           // Immune to damage
     };
@@ -54,7 +54,7 @@ namespace HermesProxy.World.Enums
         PlayerControlled    = 0x00000008,
         Rename              = 0x00000010,
         Preparation         = 0x00000020,
-        Unk6                = 0x00000040,
+        PlusMob             = 0x00000040,
         NotAttackable1      = 0x00000080,
         ImmuneToPc          = 0x00000100,
         ImmuneToNpc         = 0x00000200,
@@ -76,8 +76,8 @@ namespace HermesProxy.World.Enums
         NotSelectable       = 0x02000000,
         Skinnable           = 0x04000000,
         AurasVisible        = 0x08000000,
-        Unk28               = 0x10000000,
-        PreventAnim         = 0x20000000,
+        NoLootAnim          = 0x10000000,
+        NoEmoteAnim         = 0x20000000,
         Sheathe             = 0x40000000,
         Immune              = 0x80000000
     }

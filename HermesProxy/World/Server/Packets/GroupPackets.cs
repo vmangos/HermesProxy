@@ -613,7 +613,7 @@ namespace HermesProxy.World.Server.Packets
             _worldPacket.WriteBit(Auras != null);
             _worldPacket.WriteBit(Pet != null);
             _worldPacket.WriteBit(Phase != null);
-            _worldPacket.WriteBit(Unk901_2 != null);
+            _worldPacket.WriteBit(ChromieTime != null);
             _worldPacket.FlushBits();
 
             if (Pet != null)
@@ -667,8 +667,8 @@ namespace HermesProxy.World.Server.Packets
             if (Phase != null)
                 Phase.Write(_worldPacket);
 
-            if (Unk901_2 != null)
-                Unk901_2.Write(_worldPacket);
+            if (ChromieTime != null)
+                ChromieTime.Write(_worldPacket);
         }
 
         public WowGuid128 AffectedGUID;
@@ -693,7 +693,7 @@ namespace HermesProxy.World.Server.Packets
         public List<PartyMemberAuraStates> Auras;
         public PartyMemberPetStats Pet;
         public PartyMemberPhaseStates Phase;
-        public UnkStruct901_2 Unk901_2;
+        public CTROptions ChromieTime;
 
         public class PartyTypeChange
         {
@@ -706,17 +706,17 @@ namespace HermesProxy.World.Server.Packets
             public short Y;
             public short Z;
         }
-        public class UnkStruct901_2
+        public class CTROptions
         {
             public void Write(WorldPacket data)
             {
-                data.WriteUInt32(Unk902_3);
+                data.WriteUInt32(ContentTuningConditionMask);
                 data.WriteUInt32(Unk902_4);
-                data.WriteUInt32(Unk902_5);
+                data.WriteUInt32(ExpansionLevelMask);
             }
-            public uint Unk902_3;
+            public uint ContentTuningConditionMask;
             public uint Unk902_4;
-            public uint Unk902_5;
+            public uint ExpansionLevelMask;
         }
     }
 

@@ -123,7 +123,7 @@ namespace HermesProxy.World.Server.Packets
             if (HitInfo.HasAnyFlag(HitInfo.RageGain))
                 attackRoundInfo.WriteInt32(RageGained);
 
-            if (HitInfo.HasAnyFlag(HitInfo.Unk0))
+            if (HitInfo.HasAnyFlag(HitInfo.Debug))
             {
                 attackRoundInfo.WriteUInt32(UnkState.State1);
                 attackRoundInfo.WriteFloat(UnkState.State2);
@@ -139,7 +139,7 @@ namespace HermesProxy.World.Server.Packets
                 attackRoundInfo.WriteUInt32(UnkState.State12);
             }
 
-            if (HitInfo.HasAnyFlag(HitInfo.Block | HitInfo.Unk12))
+            if (HitInfo.HasAnyFlag(HitInfo.Block | HitInfo.RolledBlock))
                 attackRoundInfo.WriteFloat(Unk);
 
             attackRoundInfo.WriteUInt8((byte)ContentTuning.TuningType);
