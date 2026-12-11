@@ -217,6 +217,9 @@ namespace HermesProxy.World.Server
                     CloseSocket();
                     return;
                 }
+
+                if (!IsOpen())
+                    return;
             }
 
             AsyncRead();
