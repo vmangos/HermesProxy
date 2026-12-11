@@ -112,7 +112,7 @@ namespace HermesProxy.World.Server.Packets
             _worldPacket.WriteUInt32(WaitTime);
 
             if (ModernVersion.AddedInVersion(9, 2, 0, 1, 14, 3, 2, 5, 4))
-                _worldPacket.WriteInt32(Unk254);
+                _worldPacket.WriteInt32(SpecSelected);
 
             _worldPacket.WriteBit(AsGroup);
             _worldPacket.WriteBit(EligibleForMatchmaking);
@@ -123,7 +123,7 @@ namespace HermesProxy.World.Server.Packets
         public BattlefieldStatusHeader Hdr = new();
         public uint AverageWaitTime;
         public uint WaitTime;
-        public int Unk254;
+        public int SpecSelected;
         public bool AsGroup;
         public bool EligibleForMatchmaking = true;
         public bool SuspendedQueue;
@@ -156,9 +156,6 @@ namespace HermesProxy.World.Server.Packets
         {
             Ticket.Write(data);
 
-            if (ModernVersion.AddedInClassicVersion(1, 14, 3, 2, 5, 4))
-                data.WriteUInt8(Unk254);
-
             data.WriteInt32(BattlefieldListIDs.Count);
             data.WriteUInt8(RangeMin);
             data.WriteUInt8(RangeMax);
@@ -178,7 +175,6 @@ namespace HermesProxy.World.Server.Packets
 
         public RideTicket Ticket = new();
         public List<uint> BattlefieldListIDs = new();
-        public byte Unk254;
         public byte RangeMin;
         public byte RangeMax = 70;
         public byte ArenaTeamSize;
@@ -195,6 +191,12 @@ namespace HermesProxy.World.Server.Packets
             Id = data.ReadUInt32();
             Type = (RideType)data.ReadUInt32();
             Time = data.ReadInt64();
+
+            if (ModernVersion.AddedInClassicVersion(1, 14, 3, 2, 5, 4))
+            {
+                IsCrossFaction = data.HasBit();
+                data.ResetBitPos();
+            }
         }
 
         public void Write(WorldPacket data)
@@ -203,12 +205,19 @@ namespace HermesProxy.World.Server.Packets
             data.WriteUInt32(Id);
             data.WriteUInt32((uint)Type);
             data.WriteInt64(Time);
+
+            if (ModernVersion.AddedInClassicVersion(1, 14, 3, 2, 5, 4))
+            {
+                data.WriteBit(IsCrossFaction);
+                data.FlushBits();
+            }
         }
 
         public WowGuid128 RequesterGuid = WowGuid128.Empty;
         public uint Id;
         public RideType Type;
         public long Time;
+        public bool IsCrossFaction;
     }
 
     public enum RideType
@@ -292,6 +301,7 @@ namespace HermesProxy.World.Server.Packets
             _worldPacket.WriteBit(Ratings != null);
             _worldPacket.WriteBit(ArenaTeams != null);
             _worldPacket.WriteBit(Winner != null);
+            _worldPacket.FlushBits();
 
             if (ArenaTeams != null)
                 ArenaTeams.Write(_worldPacket);
@@ -340,14 +350,12 @@ namespace HermesProxy.World.Server.Packets
         {
             public void Write(WorldPacket data)
             {
-                foreach (var id in Prematch)
-                    data.WriteUInt32(id);
-
-                foreach (var id in Postmatch)
-                    data.WriteUInt32(id);
-
-                foreach (var id in PrematchMMR)
-                    data.WriteUInt32(id);
+                for (int i = 0; i < 2; i++)
+                {
+                    data.WriteUInt32(Prematch[i]);
+                    data.WriteUInt32(Postmatch[i]);
+                    data.WriteUInt32(PrematchMMR[i]);
+                }     
             }
 
             public uint[] Prematch = new uint[2];

@@ -257,6 +257,7 @@ namespace HermesProxy.World.Client
                 GetSession().GameState.BattleFieldQueueTimes.Remove(hdr.Ticket.Id);
             }
             GetSession().GameState.StoreBattleFieldQueueType(hdr.Ticket.Id, battlefieldListId);
+            GetSession().GameState.StoreBattleFieldQueueArenaType(hdr.Ticket.Id, hdr.ArenaTeamSize);
         }
 
         [PacketHandler(Opcode.MSG_PVP_LOG_DATA, ClientVersionBuild.Zero, ClientVersionBuild.V2_0_1_6180)]
@@ -311,12 +312,13 @@ namespace HermesProxy.World.Client
                 pvp.ArenaTeams.Guids[0] = WowGuid128.Empty;
                 pvp.ArenaTeams.Guids[1] = WowGuid128.Empty;
 
+                pvp.Ratings = new RatingData();
                 for (int i = 0; i < 2; i++)
                 {
-                    packet.ReadUInt32(); // Rating Lost
-                    packet.ReadUInt32(); // Rating gained
+                    pvp.Ratings.Prematch[i] = packet.ReadUInt32();
+                    pvp.Ratings.Postmatch[i] = packet.ReadUInt32();
                     if (LegacyVersion.AddedInVersion(ClientVersionBuild.V3_0_2_9056))
-                        packet.ReadUInt32(); // MMR
+                        pvp.Ratings.PrematchMMR[i] = packet.ReadUInt32();
                 }
 
                 for (int i = 0; i < 2; i++)
