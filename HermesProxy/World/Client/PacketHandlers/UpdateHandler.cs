@@ -1252,6 +1252,17 @@ namespace HermesProxy.World.Client
                 {
                     updateData.ItemData.Flags = updates[ITEM_FIELD_FLAGS].UInt32Value;
                 }
+                int ITEM_FIELD_ITEM_TEXT_ID = LegacyVersion.GetUpdateField(ItemField.ITEM_FIELD_ITEM_TEXT_ID);
+                if (ITEM_FIELD_ITEM_TEXT_ID >= 0 && updateMaskArray[ITEM_FIELD_ITEM_TEXT_ID])
+                {
+                    uint textId = updates[ITEM_FIELD_ITEM_TEXT_ID].UInt32Value;
+                    if (textId != 0)
+                    {
+                        if (updateData.ItemData.Flags == null)
+                            updateData.ItemData.Flags = 0;
+                        updateData.ItemData.Flags |= (uint)(ItemFieldFlags.Readable | ItemFieldFlags.Unk11 | ItemFieldFlags.Unk12);
+                    }
+                }
                 int ITEM_FIELD_ENCHANTMENT = LegacyVersion.GetUpdateField(ItemField.ITEM_FIELD_ENCHANTMENT);
                 if (ITEM_FIELD_ENCHANTMENT >= 0)
                 {

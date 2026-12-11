@@ -99,7 +99,7 @@ namespace HermesProxy.World.Client
                     mail.ItemTextId = packet.ReadUInt32();
                     if (mail.ItemTextId != 0 && !GetSession().GameState.ItemTexts.ContainsKey(mail.ItemTextId))
                     {
-                        GetSession().GameState.RequestedItemTextIds.Add(mail.ItemTextId);
+                        GetSession().GameState.RequestedItemTextIdsForMails.Add(mail.ItemTextId);
                         WorldPacket query = new WorldPacket(Opcode.CMSG_ITEM_TEXT_QUERY);
                         query.WriteUInt32(mail.ItemTextId);
                         query.WriteInt32(mail.MailID);
@@ -148,7 +148,7 @@ namespace HermesProxy.World.Client
                 result.Mails.Add(mail);
             }
 
-            if (GetSession().GameState.RequestedItemTextIds.Count == 0)
+            if (GetSession().GameState.RequestedItemTextIdsForMails.Count == 0)
             {
                 foreach (var mail in result.Mails)
                 {
@@ -172,19 +172,36 @@ namespace HermesProxy.World.Client
             else
                 GetSession().GameState.ItemTexts.Add(itemTextId, text);
 
-            if (GetSession().GameState.RequestedItemTextIds.Contains(itemTextId))
-                GetSession().GameState.RequestedItemTextIds.Remove(itemTextId);
-
-            if (GetSession().GameState.PendingMailListPacket != null &&
-                GetSession().GameState.RequestedItemTextIds.Count == 0)
+            if (GetSession().GameState.RequestedItemTextIdsForItems.TryGetValue(itemTextId, out WowGuid128 itemGuid))
             {
-                MailListResult result = GetSession().GameState.PendingMailListPacket;
-                foreach (var mail in result.Mails)
+                // item case
+
+                ItemTextQueryResponse reply = new ItemTextQueryResponse();
+                reply.ItemGUID = itemGuid;
+                reply.ItemText = text;
+                SendPacketToClient(reply);
+
+                GetSession().GameState.RequestedItemTextIdsForItems.Remove(itemTextId);
+            }
+            else
+            {
+                // mail case
+
+                if (GetSession().GameState.RequestedItemTextIdsForMails.Contains(itemTextId))
+                    GetSession().GameState.RequestedItemTextIdsForMails.Remove(itemTextId);
+
+                if (GetSession().GameState.PendingMailListPacket != null &&
+                    GetSession().GameState.RequestedItemTextIdsForMails.Count == 0)
                 {
-                    if (mail.ItemTextId != 0)
-                        mail.Body = GetSession().GameState.ItemTexts[mail.ItemTextId];
+                    MailListResult result = GetSession().GameState.PendingMailListPacket;
+                    foreach (var mail in result.Mails)
+                    {
+                        if (mail.ItemTextId != 0)
+                            mail.Body = GetSession().GameState.ItemTexts[mail.ItemTextId];
+                    }
+                    SendPacketToClient(result);
+                    GetSession().GameState.PendingMailListPacket = null;
                 }
-                SendPacketToClient(result);
             }
         }
 

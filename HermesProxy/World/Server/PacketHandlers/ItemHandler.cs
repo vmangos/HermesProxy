@@ -1,4 +1,5 @@
 ﻿using Framework.Constants;
+using Framework.Logging;
 using HermesProxy.Enums;
 using HermesProxy.World;
 using HermesProxy.World.Enums;
@@ -210,6 +211,33 @@ namespace HermesProxy.World.Server
             packet.WriteUInt8(itemBag);
             packet.WriteUInt8(itemSlot);
             SendPacketToServer(packet);
+        }
+
+        [PacketHandler(Opcode.CMSG_ITEM_TEXT_QUERY)]
+        void HandleItemTextQuery(ItemTextQuery item)
+        {
+            uint itemTextId = GetSession().GameState.GetLegacyFieldValueUInt32(item.ItemGUID, ItemField.ITEM_FIELD_ITEM_TEXT_ID);
+            if (itemTextId == 0)
+            {
+                Log.Print(LogType.Error, $"No item text id was saved for {item.ItemGUID} but client tried to read it.");
+                return;
+            }
+
+            if (GetSession().GameState.ItemTexts.TryGetValue(itemTextId, out string text))
+            {
+                ItemTextQueryResponse reply = new ItemTextQueryResponse();
+                reply.ItemGUID = item.ItemGUID;
+                reply.ItemText = text;
+                SendPacket(reply);
+            }
+            else
+            {
+                GetSession().GameState.RequestedItemTextIdsForItems.Add(itemTextId, item.ItemGUID);
+                WorldPacket query = new WorldPacket(Opcode.CMSG_ITEM_TEXT_QUERY);
+                query.WriteUInt32(itemTextId);
+                query.WriteGuid(item.ItemGUID.To64());
+                SendPacketToServer(query);
+            }
         }
     }
 }

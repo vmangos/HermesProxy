@@ -20,6 +20,7 @@ using Framework.Constants;
 using Framework.GameMath;
 using HermesProxy.World.Enums;
 using HermesProxy.World.Objects;
+using System;
 using System.Collections.Generic;
 
 namespace HermesProxy.World.Server.Packets
@@ -704,5 +705,37 @@ namespace HermesProxy.World.Server.Packets
         public byte GiftSlot;
         public byte ItemBag;
         public byte ItemSlot;
+    }
+
+    public class ItemTextQuery : ClientPacket
+    {
+        public ItemTextQuery(WorldPacket packet) : base(packet) { }
+
+        public override void Read()
+        {
+            ItemGUID = _worldPacket.ReadPackedGuid128();
+        }
+
+        public WowGuid128 ItemGUID;
+    }
+
+    public class ItemTextQueryResponse : ServerPacket
+    {
+        public ItemTextQueryResponse() : base(Opcode.SMSG_QUERY_ITEM_TEXT_RESPONSE) { }
+
+        public override void Write()
+        {
+            _worldPacket.WriteBit(true);
+            _worldPacket.FlushBits();
+
+            _worldPacket.WriteBits(ItemText.GetByteCount(), 13);
+            _worldPacket.FlushBits();
+            _worldPacket.WriteString(ItemText);
+
+            _worldPacket.WritePackedGuid128(ItemGUID);
+        }
+
+        public WowGuid128 ItemGUID;
+        public string ItemText;
     }
 }
