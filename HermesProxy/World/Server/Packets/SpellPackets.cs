@@ -1368,7 +1368,7 @@ namespace HermesProxy.World.Server.Packets
 
     class EnvironmentalDamageLog : ServerPacket
     {
-        public EnvironmentalDamageLog() : base(Opcode.SMSG_ENVIRONMENTAL_DAMAGE_LOG) { }
+        public EnvironmentalDamageLog() : base(Opcode.SMSG_ENVIRONMENTAL_DAMAGE_LOG, ConnectionType.Instance) { }
 
         public override void Write()
         {
