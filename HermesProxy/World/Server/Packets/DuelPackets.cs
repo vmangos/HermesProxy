@@ -86,7 +86,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class DuelCountdown : ServerPacket
     {
-        public DuelCountdown() : base(Opcode.SMSG_DUEL_COUNTDOWN) { }
+        public DuelCountdown() : base(Opcode.SMSG_DUEL_COUNTDOWN, ConnectionType.Instance) { }
 
         public override void Write()
         {

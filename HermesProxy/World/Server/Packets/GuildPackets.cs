@@ -769,7 +769,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class PlayerTabardVendorActivate : ServerPacket
     {
-        public PlayerTabardVendorActivate() : base(Opcode.SMSG_PLAYER_TABARD_VENDOR_ACTIVATE) { }
+        public PlayerTabardVendorActivate() : base(Opcode.SMSG_PLAYER_TABARD_VENDOR_ACTIVATE, ConnectionType.Instance) { }
 
         public override void Write()
         {

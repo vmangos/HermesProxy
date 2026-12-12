@@ -52,7 +52,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class PlayerBound : ServerPacket
     {
-        public PlayerBound() : base(Opcode.SMSG_PLAYER_BOUND) { }
+        public PlayerBound() : base(Opcode.SMSG_PLAYER_BOUND, ConnectionType.Instance) { }
 
         public override void Write()
         {

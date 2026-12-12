@@ -42,7 +42,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class QueryPetitionResponse : ServerPacket
     {
-        public QueryPetitionResponse() : base(Opcode.SMSG_QUERY_PETITION_RESPONSE) { }
+        public QueryPetitionResponse() : base(Opcode.SMSG_QUERY_PETITION_RESPONSE, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -117,7 +117,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class ServerPetitionShowList : ServerPacket
     {
-        public ServerPetitionShowList() : base(Opcode.SMSG_PETITION_SHOW_LIST) { }
+        public ServerPetitionShowList() : base(Opcode.SMSG_PETITION_SHOW_LIST, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -180,7 +180,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class ServerPetitionShowSignatures : ServerPacket
     {
-        public ServerPetitionShowSignatures() : base(Opcode.SMSG_PETITION_SHOW_SIGNATURES)
+        public ServerPetitionShowSignatures() : base(Opcode.SMSG_PETITION_SHOW_SIGNATURES, ConnectionType.Instance)
         {
             Signatures = new List<PetitionSignature>();
         }
@@ -233,7 +233,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class PetitionRenameGuildResponse : ServerPacket
     {
-        public PetitionRenameGuildResponse() : base(Opcode.SMSG_PETITION_RENAME_GUILD_RESPONSE) { }
+        public PetitionRenameGuildResponse() : base(Opcode.SMSG_PETITION_RENAME_GUILD_RESPONSE, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -293,7 +293,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class PetitionSignResults : ServerPacket
     {
-        public PetitionSignResults() : base(Opcode.SMSG_PETITION_SIGN_RESULTS) { }
+        public PetitionSignResults() : base(Opcode.SMSG_PETITION_SIGN_RESULTS, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -337,7 +337,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class TurnInPetitionResult : ServerPacket
     {
-        public TurnInPetitionResult() : base(Opcode.SMSG_TURN_IN_PETITION_RESULT) { }
+        public TurnInPetitionResult() : base(Opcode.SMSG_TURN_IN_PETITION_RESULT, ConnectionType.Instance) { }
 
         public override void Write()
         {

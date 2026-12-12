@@ -268,7 +268,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class BattlegroundInit : ServerPacket
     {
-        public BattlegroundInit() : base(Opcode.SMSG_BATTLEGROUND_INIT) { }
+        public BattlegroundInit() : base(Opcode.SMSG_BATTLEGROUND_INIT, ConnectionType.Instance) { }
 
         public override void Write()
         {
