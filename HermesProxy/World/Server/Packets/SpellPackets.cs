@@ -572,7 +572,7 @@ namespace HermesProxy.World.Server.Packets
 
     class SpellPrepare : ServerPacket
     {
-        public SpellPrepare() : base(Opcode.SMSG_SPELL_PREPARE) { }
+        public SpellPrepare() : base(Opcode.SMSG_SPELL_PREPARE, ConnectionType.Instance) { }
 
         public override void Write()
         {
