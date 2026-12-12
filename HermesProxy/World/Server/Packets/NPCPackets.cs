@@ -346,7 +346,7 @@ namespace HermesProxy.World.Server.Packets
 
     class TrainerBuyFailed : ServerPacket
     {
-        public TrainerBuyFailed() : base(Opcode.SMSG_TRAINER_BUY_FAILED) { }
+        public TrainerBuyFailed() : base(Opcode.SMSG_TRAINER_BUY_FAILED, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -362,7 +362,7 @@ namespace HermesProxy.World.Server.Packets
 
     class RespecWipeConfirm : ServerPacket
     {
-        public RespecWipeConfirm() : base(Opcode.SMSG_RESPEC_WIPE_CONFIRM) { }
+        public RespecWipeConfirm() : base(Opcode.SMSG_RESPEC_WIPE_CONFIRM, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -392,7 +392,7 @@ namespace HermesProxy.World.Server.Packets
 
     class GossipPOI : ServerPacket
     {
-        public GossipPOI() : base(Opcode.SMSG_GOSSIP_POI) { }
+        public GossipPOI() : base(Opcode.SMSG_GOSSIP_POI, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -420,7 +420,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class SpiritHealerConfirm : ServerPacket
     {
-        public SpiritHealerConfirm() : base(Opcode.SMSG_SPIRIT_HEALER_CONFIRM) { }
+        public SpiritHealerConfirm() : base(Opcode.SMSG_SPIRIT_HEALER_CONFIRM, ConnectionType.Instance) { }
 
         public override void Write()
         {

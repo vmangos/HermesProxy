@@ -82,7 +82,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class BuySucceeded : ServerPacket
     {
-        public BuySucceeded() : base(Opcode.SMSG_BUY_SUCCEEDED) { }
+        public BuySucceeded() : base(Opcode.SMSG_BUY_SUCCEEDED, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -116,7 +116,7 @@ namespace HermesProxy.World.Server.Packets
 
     class ItemPushResult : ServerPacket
     {
-        public ItemPushResult() : base(Opcode.SMSG_ITEM_PUSH_RESULT) { }
+        public ItemPushResult() : base(Opcode.SMSG_ITEM_PUSH_RESULT, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -189,7 +189,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class SellResponse : ServerPacket
     {
-        public SellResponse() : base(Opcode.SMSG_SELL_RESPONSE) { }
+        public SellResponse() : base(Opcode.SMSG_SELL_RESPONSE, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -491,7 +491,7 @@ namespace HermesProxy.World.Server.Packets
 
     class ReadItemResultOK : ServerPacket
     {
-        public ReadItemResultOK() : base(Opcode.SMSG_READ_ITEM_RESULT_OK) { }
+        public ReadItemResultOK() : base(Opcode.SMSG_READ_ITEM_RESULT_OK, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -503,7 +503,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class InventoryChangeFailure : ServerPacket
     {
-        public InventoryChangeFailure() : base(Opcode.SMSG_INVENTORY_CHANGE_FAILURE) { }
+        public InventoryChangeFailure() : base(Opcode.SMSG_INVENTORY_CHANGE_FAILURE, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -586,7 +586,7 @@ namespace HermesProxy.World.Server.Packets
 
     class DurabilityDamageDeath : ServerPacket
     {
-        public DurabilityDamageDeath() : base(Opcode.SMSG_DURABILITY_DAMAGE_DEATH) { }
+        public DurabilityDamageDeath() : base(Opcode.SMSG_DURABILITY_DAMAGE_DEATH, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -598,7 +598,7 @@ namespace HermesProxy.World.Server.Packets
 
     class ItemCooldown : ServerPacket
     {
-        public ItemCooldown() : base(Opcode.SMSG_ITEM_COOLDOWN) { }
+        public ItemCooldown() : base(Opcode.SMSG_ITEM_COOLDOWN, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -658,7 +658,7 @@ namespace HermesProxy.World.Server.Packets
 
     class EnchantmentLog : ServerPacket
     {
-        public EnchantmentLog() : base(Opcode.SMSG_ENCHANTMENT_LOG) { }
+        public EnchantmentLog() : base(Opcode.SMSG_ENCHANTMENT_LOG, ConnectionType.Instance) { }
 
         public override void Write()
         {

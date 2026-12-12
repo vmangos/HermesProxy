@@ -219,7 +219,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class TransferPending : ServerPacket
     {
-        public TransferPending() : base(Opcode.SMSG_TRANSFER_PENDING) { }
+        public TransferPending() : base(Opcode.SMSG_TRANSFER_PENDING, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -254,7 +254,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class TransferAborted : ServerPacket
     {
-        public TransferAborted() : base(Opcode.SMSG_TRANSFER_ABORTED) { }
+        public TransferAborted() : base(Opcode.SMSG_TRANSFER_ABORTED, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -273,7 +273,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class NewWorld : ServerPacket
     {
-        public NewWorld() : base(Opcode.SMSG_NEW_WORLD) { }
+        public NewWorld() : base(Opcode.SMSG_NEW_WORLD, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -417,7 +417,7 @@ namespace HermesProxy.World.Server.Packets
 
     class MoveSetCollisionHeight : ServerPacket
     {
-        public MoveSetCollisionHeight() : base(Opcode.SMSG_MOVE_SET_COLLISION_HEIGHT) { }
+        public MoveSetCollisionHeight() : base(Opcode.SMSG_MOVE_SET_COLLISION_HEIGHT, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -461,7 +461,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class MoveUpdateKnockBack : ServerPacket
     {
-        public MoveUpdateKnockBack() : base(Opcode.SMSG_MOVE_UPDATE_KNOCK_BACK) { }
+        public MoveUpdateKnockBack() : base(Opcode.SMSG_MOVE_UPDATE_KNOCK_BACK, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -504,7 +504,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class ControlUpdate : ServerPacket
     {
-        public ControlUpdate() : base(Opcode.SMSG_CONTROL_UPDATE) { }
+        public ControlUpdate() : base(Opcode.SMSG_CONTROL_UPDATE, ConnectionType.Instance) { }
 
         public override void Write()
         {

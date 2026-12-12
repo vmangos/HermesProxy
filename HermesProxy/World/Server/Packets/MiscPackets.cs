@@ -301,7 +301,7 @@ namespace HermesProxy.World.Server.Packets
 
     class AreaTriggerMessage : ServerPacket
     {
-        public AreaTriggerMessage() : base(Opcode.SMSG_AREA_TRIGGER_MESSAGE) { }
+        public AreaTriggerMessage() : base(Opcode.SMSG_AREA_TRIGGER_MESSAGE, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -476,7 +476,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class DeathReleaseLoc : ServerPacket
     {
-        public DeathReleaseLoc() : base(Opcode.SMSG_DEATH_RELEASE_LOC) { }
+        public DeathReleaseLoc() : base(Opcode.SMSG_DEATH_RELEASE_LOC, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -514,7 +514,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class StandStateUpdate : ServerPacket
     {
-        public StandStateUpdate() : base(Opcode.SMSG_STAND_STATE_UPDATE) { }
+        public StandStateUpdate() : base(Opcode.SMSG_STAND_STATE_UPDATE, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -528,7 +528,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class ExplorationExperience : ServerPacket
     {
-        public ExplorationExperience() : base(Opcode.SMSG_EXPLORATION_EXPERIENCE) { }
+        public ExplorationExperience() : base(Opcode.SMSG_EXPLORATION_EXPERIENCE, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -542,7 +542,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class PlayMusic : ServerPacket
     {
-        public PlayMusic() : base(Opcode.SMSG_PLAY_MUSIC) { }
+        public PlayMusic() : base(Opcode.SMSG_PLAY_MUSIC, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -554,7 +554,7 @@ namespace HermesProxy.World.Server.Packets
 
     class PlaySound : ServerPacket
     {
-        public PlaySound() : base(Opcode.SMSG_PLAY_SOUND) { }
+        public PlaySound() : base(Opcode.SMSG_PLAY_SOUND, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -571,7 +571,7 @@ namespace HermesProxy.World.Server.Packets
 
     class PlayObjectSound : ServerPacket
     {
-        public PlayObjectSound() : base(Opcode.SMSG_PLAY_OBJECT_SOUND) { }
+        public PlayObjectSound() : base(Opcode.SMSG_PLAY_OBJECT_SOUND, ConnectionType.Instance) { }
 
         public override void Write()
         {

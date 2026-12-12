@@ -126,7 +126,7 @@ namespace HermesProxy.World.Server.Packets
 
     class LootReleaseResponse : ServerPacket
     {
-        public LootReleaseResponse() : base(Opcode.SMSG_LOOT_RELEASE) { }
+        public LootReleaseResponse() : base(Opcode.SMSG_LOOT_RELEASE, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -147,7 +147,7 @@ namespace HermesProxy.World.Server.Packets
 
     class LootMoneyNotify : ServerPacket
     {
-        public LootMoneyNotify() : base(Opcode.SMSG_LOOT_MONEY_NOTIFY) { }
+        public LootMoneyNotify() : base(Opcode.SMSG_LOOT_MONEY_NOTIFY, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -164,7 +164,7 @@ namespace HermesProxy.World.Server.Packets
 
     class CoinRemoved : ServerPacket
     {
-        public CoinRemoved() : base(Opcode.SMSG_COIN_REMOVED) { }
+        public CoinRemoved() : base(Opcode.SMSG_COIN_REMOVED, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -250,7 +250,7 @@ namespace HermesProxy.World.Server.Packets
 
     class StartLootRoll : ServerPacket
     {
-        public StartLootRoll() : base(Opcode.SMSG_LOOT_START_ROLL) { }
+        public StartLootRoll() : base(Opcode.SMSG_LOOT_START_ROLL, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -288,7 +288,7 @@ namespace HermesProxy.World.Server.Packets
 
     class LootRollBroadcast : ServerPacket
     {
-        public LootRollBroadcast() : base(Opcode.SMSG_LOOT_ROLL) { }
+        public LootRollBroadcast() : base(Opcode.SMSG_LOOT_ROLL, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -311,7 +311,7 @@ namespace HermesProxy.World.Server.Packets
 
     class LootRollWon : ServerPacket
     {
-        public LootRollWon() : base(Opcode.SMSG_LOOT_ROLL_WON) { }
+        public LootRollWon() : base(Opcode.SMSG_LOOT_ROLL_WON, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -333,7 +333,7 @@ namespace HermesProxy.World.Server.Packets
 
     class LootAllPassed : ServerPacket
     {
-        public LootAllPassed() : base(Opcode.SMSG_LOOT_ALL_PASSED) { }
+        public LootAllPassed() : base(Opcode.SMSG_LOOT_ALL_PASSED, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -347,7 +347,7 @@ namespace HermesProxy.World.Server.Packets
 
     class LootRollsComplete : ServerPacket
     {
-        public LootRollsComplete() : base(Opcode.SMSG_LOOT_ROLLS_COMPLETE) { }
+        public LootRollsComplete() : base(Opcode.SMSG_LOOT_ROLLS_COMPLETE, ConnectionType.Instance) { }
 
         public override void Write()
         {

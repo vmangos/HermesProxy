@@ -319,7 +319,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class MailCommandResult : ServerPacket
     {
-        public MailCommandResult() : base(Opcode.SMSG_MAIL_COMMAND_RESULT) { }
+        public MailCommandResult() : base(Opcode.SMSG_MAIL_COMMAND_RESULT, ConnectionType.Instance) { }
 
         public override void Write()
         {

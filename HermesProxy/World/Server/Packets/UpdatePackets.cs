@@ -353,7 +353,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class PowerUpdate : ServerPacket
     {
-        public PowerUpdate(WowGuid128 guid) : base(Opcode.SMSG_POWER_UPDATE)
+        public PowerUpdate(WowGuid128 guid) : base(Opcode.SMSG_POWER_UPDATE, ConnectionType.Instance)
         {
             Guid = guid;
             Powers = new List<PowerUpdatePower>();

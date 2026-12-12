@@ -570,7 +570,7 @@ namespace HermesProxy.World.Server.Packets
 
     class LogXPGain : ServerPacket
     {
-        public LogXPGain() : base(Opcode.SMSG_LOG_XP_GAIN) { }
+        public LogXPGain() : base(Opcode.SMSG_LOG_XP_GAIN, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -680,7 +680,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class LevelUpInfo : ServerPacket
     {
-        public LevelUpInfo() : base(Opcode.SMSG_LEVEL_UP_INFO) { }
+        public LevelUpInfo() : base(Opcode.SMSG_LEVEL_UP_INFO, ConnectionType.Instance) { }
 
         public override void Write()
         {

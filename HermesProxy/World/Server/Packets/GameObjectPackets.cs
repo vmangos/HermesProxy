@@ -50,7 +50,7 @@ namespace HermesProxy.World.Server.Packets
 
     class GameObjectDespawn : ServerPacket
     {
-        public GameObjectDespawn() : base(Opcode.SMSG_GAME_OBJECT_DESPAWN) { }
+        public GameObjectDespawn() : base(Opcode.SMSG_GAME_OBJECT_DESPAWN, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -62,7 +62,7 @@ namespace HermesProxy.World.Server.Packets
 
     class GameObjectResetState : ServerPacket
     {
-        public GameObjectResetState() : base(Opcode.SMSG_GAME_OBJECT_RESET_STATE) { }
+        public GameObjectResetState() : base(Opcode.SMSG_GAME_OBJECT_RESET_STATE, ConnectionType.Instance) { }
 
         public override void Write()
         {

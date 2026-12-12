@@ -158,7 +158,7 @@ namespace HermesProxy.World.Server.Packets
 
     class PetActionSound : ServerPacket
     {
-        public PetActionSound() : base(Opcode.SMSG_PET_ACTION_SOUND) { }
+        public PetActionSound() : base(Opcode.SMSG_PET_ACTION_SOUND, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -376,7 +376,7 @@ namespace HermesProxy.World.Server.Packets
 
     class PetMode : ServerPacket
     {
-        public PetMode() : base(Opcode.SMSG_PET_MODE) { }
+        public PetMode() : base(Opcode.SMSG_PET_MODE, ConnectionType.Instance) { }
 
         public override void Write()
         {

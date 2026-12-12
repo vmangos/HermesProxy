@@ -653,7 +653,7 @@ namespace HermesProxy.World.Server.Packets
 
     class QuestGiverQuestFailed : ServerPacket
     {
-        public QuestGiverQuestFailed() : base(Opcode.SMSG_QUEST_GIVER_QUEST_FAILED) { }
+        public QuestGiverQuestFailed() : base(Opcode.SMSG_QUEST_GIVER_QUEST_FAILED, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -667,7 +667,7 @@ namespace HermesProxy.World.Server.Packets
 
     class QuestGiverInvalidQuest : ServerPacket
     {
-        public QuestGiverInvalidQuest() : base(Opcode.SMSG_QUEST_GIVER_INVALID_QUEST) { }
+        public QuestGiverInvalidQuest() : base(Opcode.SMSG_QUEST_GIVER_INVALID_QUEST, ConnectionType.Instance) { }
 
         public override void Write()
         {

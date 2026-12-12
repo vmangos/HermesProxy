@@ -157,7 +157,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class PartyUpdate : ServerPacket
     {
-        public PartyUpdate() : base(Opcode.SMSG_PARTY_UPDATE) { }
+        public PartyUpdate() : base(Opcode.SMSG_PARTY_UPDATE, ConnectionType.Instance) { }
 
         public override void Write()
         {

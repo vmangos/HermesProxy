@@ -537,7 +537,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class QueryPageTextResponse : ServerPacket
     {
-        public QueryPageTextResponse() : base(Opcode.SMSG_QUERY_PAGE_TEXT_RESPONSE) { }
+        public QueryPageTextResponse() : base(Opcode.SMSG_QUERY_PAGE_TEXT_RESPONSE, ConnectionType.Instance) { }
 
         public override void Write()
         {

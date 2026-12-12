@@ -138,7 +138,7 @@ namespace HermesProxy.World.Server.Packets
 
     class RaidGroupOnly : ServerPacket
     {
-        public RaidGroupOnly() : base(Opcode.SMSG_RAID_GROUP_ONLY) { }
+        public RaidGroupOnly() : base(Opcode.SMSG_RAID_GROUP_ONLY, ConnectionType.Instance) { }
 
         public override void Write()
         {

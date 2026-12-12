@@ -511,7 +511,7 @@ namespace HermesProxy.World.Server.Packets
 
     class PvPCredit : ServerPacket
     {
-        public PvPCredit() : base(Opcode.SMSG_PVP_CREDIT) { }
+        public PvPCredit() : base(Opcode.SMSG_PVP_CREDIT, ConnectionType.Instance) { }
 
         public override void Write()
         {

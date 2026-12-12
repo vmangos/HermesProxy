@@ -26,7 +26,7 @@ namespace HermesProxy.World.Server.Packets
 {
     class TaxiNodeStatusPkt : ServerPacket
     {
-        public TaxiNodeStatusPkt() : base(Opcode.SMSG_TAXI_NODE_STATUS) { }
+        public TaxiNodeStatusPkt() : base(Opcode.SMSG_TAXI_NODE_STATUS, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -41,7 +41,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class ShowTaxiNodes : ServerPacket
     {
-        public ShowTaxiNodes() : base(Opcode.SMSG_SHOW_TAXI_NODES) { }
+        public ShowTaxiNodes() : base(Opcode.SMSG_SHOW_TAXI_NODES, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -121,14 +121,14 @@ namespace HermesProxy.World.Server.Packets
 
     class NewTaxiPath : ServerPacket
     {
-        public NewTaxiPath() : base(Opcode.SMSG_NEW_TAXI_PATH) { }
+        public NewTaxiPath() : base(Opcode.SMSG_NEW_TAXI_PATH, ConnectionType.Instance) { }
 
         public override void Write() { }
     }
 
     class ActivateTaxiReplyPkt : ServerPacket
     {
-        public ActivateTaxiReplyPkt() : base(Opcode.SMSG_ACTIVATE_TAXI_REPLY) { }
+        public ActivateTaxiReplyPkt() : base(Opcode.SMSG_ACTIVATE_TAXI_REPLY, ConnectionType.Instance) { }
 
         public override void Write()
         {

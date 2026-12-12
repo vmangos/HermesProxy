@@ -39,7 +39,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class AttackSwingError : ServerPacket
     {
-        public AttackSwingError() : base(Opcode.SMSG_ATTACK_SWING_ERROR) { }
+        public AttackSwingError() : base(Opcode.SMSG_ATTACK_SWING_ERROR, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -236,7 +236,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class CancelCombat : ServerPacket
     {
-        public CancelCombat() : base(Opcode.SMSG_CANCEL_COMBAT) { }
+        public CancelCombat() : base(Opcode.SMSG_CANCEL_COMBAT, ConnectionType.Instance) { }
 
         public override void Write() { }
     }
@@ -271,7 +271,7 @@ namespace HermesProxy.World.Server.Packets
 
     class PartyKillLog : ServerPacket
     {
-        public PartyKillLog() : base(Opcode.SMSG_PARTY_KILL_LOG) { }
+        public PartyKillLog() : base(Opcode.SMSG_PARTY_KILL_LOG, ConnectionType.Instance) { }
 
         public override void Write()
         {

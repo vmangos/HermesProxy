@@ -1455,7 +1455,7 @@ namespace HermesProxy.World.Server.Packets
 
     class PlaySpellVisualKit : ServerPacket
     {
-        public PlaySpellVisualKit() : base(Opcode.SMSG_PLAY_SPELL_VISUAL_KIT) { }
+        public PlaySpellVisualKit() : base(Opcode.SMSG_PLAY_SPELL_VISUAL_KIT, ConnectionType.Instance) { }
 
         public override void Write()
         {
