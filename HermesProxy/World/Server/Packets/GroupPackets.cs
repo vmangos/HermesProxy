@@ -532,7 +532,7 @@ namespace HermesProxy.World.Server.Packets
 
     class SummonRequest : ServerPacket
     {
-        public SummonRequest() : base(Opcode.SMSG_SUMMON_REQUEST, ConnectionType.Instance) { }
+        public SummonRequest() : base(Opcode.SMSG_SUMMON_REQUEST) { }
 
         public override void Write()
         {

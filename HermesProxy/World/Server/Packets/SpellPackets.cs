@@ -1529,7 +1529,7 @@ namespace HermesProxy.World.Server.Packets
 
     class TotemCreated : ServerPacket
     {
-        public TotemCreated() : base(Opcode.SMSG_TOTEM_CREATED) { }
+        public TotemCreated() : base(Opcode.SMSG_TOTEM_CREATED, ConnectionType.Instance) { }
 
         public override void Write()
         {

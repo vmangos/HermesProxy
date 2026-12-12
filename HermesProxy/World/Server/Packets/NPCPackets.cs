@@ -196,7 +196,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class BinderConfirm : ServerPacket
     {
-        public BinderConfirm() : base(Opcode.SMSG_BINDER_CONFIRM) { }
+        public BinderConfirm() : base(Opcode.SMSG_BINDER_CONFIRM, ConnectionType.Instance) { }
 
         public override void Write()
         {

@@ -956,7 +956,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class InspectHonorStatsResultClassic : ServerPacket
     {
-        public InspectHonorStatsResultClassic() : base(Opcode.SMSG_INSPECT_HONOR_STATS) { }
+        public InspectHonorStatsResultClassic() : base(Opcode.SMSG_INSPECT_HONOR_STATS, ConnectionType.Instance) { }
 
         public override void Write()
         {
