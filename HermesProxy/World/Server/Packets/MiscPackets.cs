@@ -592,7 +592,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class TriggerCinematic : ServerPacket
     {
-        public TriggerCinematic() : base(Opcode.SMSG_TRIGGER_CINEMATIC) { }
+        public TriggerCinematic() : base(Opcode.SMSG_TRIGGER_CINEMATIC, ConnectionType.Instance) { }
 
         public override void Write()
         {

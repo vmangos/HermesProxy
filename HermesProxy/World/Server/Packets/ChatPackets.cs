@@ -501,7 +501,7 @@ namespace HermesProxy.World.Server.Packets
 
     class DefenseMessage : ServerPacket
     {
-        public DefenseMessage() : base(Opcode.SMSG_DEFENSE_MESSAGE) { }
+        public DefenseMessage() : base(Opcode.SMSG_DEFENSE_MESSAGE, ConnectionType.Instance) { }
 
         public override void Write()
         {
