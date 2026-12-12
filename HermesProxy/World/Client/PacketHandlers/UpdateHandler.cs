@@ -290,7 +290,7 @@ namespace HermesProxy.World.Client
             for (var j = 0; j < objCount; j++)
             {
                 var guid = packet.ReadPackedGuid();
-                PrintString($"Guid = {objCount}", index, j);
+                PrintString($"Guid = {guid}", index, j);
             }
         }
 
