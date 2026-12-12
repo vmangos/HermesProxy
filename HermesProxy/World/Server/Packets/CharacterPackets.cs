@@ -1000,7 +1000,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class InspectHonorStatsResultTBC : ServerPacket
     {
-        public InspectHonorStatsResultTBC() : base(Opcode.SMSG_INSPECT_HONOR_STATS) { }
+        public InspectHonorStatsResultTBC() : base(Opcode.SMSG_INSPECT_HONOR_STATS, ConnectionType.Instance) { }
 
         public override void Write()
         {

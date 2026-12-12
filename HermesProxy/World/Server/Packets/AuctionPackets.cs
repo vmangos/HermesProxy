@@ -185,7 +185,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class AuctionListItemsResult : ServerPacket
     {
-        public AuctionListItemsResult() : base(Opcode.SMSG_AUCTION_LIST_ITEMS_RESULT) { }
+        public AuctionListItemsResult() : base(Opcode.SMSG_AUCTION_LIST_ITEMS_RESULT, ConnectionType.Instance) { }
 
         public override void Write()
         {
@@ -483,7 +483,7 @@ namespace HermesProxy.World.Server.Packets
 
     class AuctionCommandResult : ServerPacket
     {
-        public AuctionCommandResult() : base(Opcode.SMSG_AUCTION_COMMAND_RESULT) { }
+        public AuctionCommandResult() : base(Opcode.SMSG_AUCTION_COMMAND_RESULT, ConnectionType.Instance) { }
 
         public override void Write()
         {
