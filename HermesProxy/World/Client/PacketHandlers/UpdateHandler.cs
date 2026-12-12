@@ -307,7 +307,7 @@ namespace HermesProxy.World.Client
                     continue;
                 }
 
-                PrintString($"Guid = {objCount}", index, j);
+                PrintString($"Guid = {guid}", index, j);
                 GetSession().GameState.ObjectCacheMutex.WaitOne();
                 GetSession().GameState.ObjectCacheLegacy.Remove(guid);
                 GetSession().GameState.ObjectCacheModern.Remove(guid);
