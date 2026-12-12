@@ -226,7 +226,7 @@ namespace HermesProxy.World.Server.Packets
 
     public class CancelAutoRepeat : ServerPacket
     {
-        public CancelAutoRepeat() : base(Opcode.SMSG_CANCEL_AUTO_REPEAT) { }
+        public CancelAutoRepeat() : base(Opcode.SMSG_CANCEL_AUTO_REPEAT, ConnectionType.Instance) { }
 
         public override void Write()
         {
