@@ -50,7 +50,7 @@ namespace HermesProxy.World.Objects
             buffer.WriteBytes(fieldBuffer);
         }
 
-        public void SetUpdateField<T>(object index, T value, byte offset = 0) where T : new()
+        public void SetUpdateField<T>(object index, T value, byte offset = 0, bool forceSend = false) where T : new()
         {
             if (value is byte byteValue)
             {
@@ -60,7 +60,7 @@ namespace HermesProxy.World.Objects
                     return;
                 }
 
-                if ((byte)(m_updateValues[(int)index].UnsignedValue >> (offset * 8)) != byteValue)
+                if (forceSend || (byte)(m_updateValues[(int)index].UnsignedValue >> (offset * 8)) != byteValue)
                 {
                     m_updateValues[(int)index].UnsignedValue &= ~(uint)(0xFF << (offset * 8));
                     m_updateValues[(int)index].UnsignedValue |= (uint)byteValue << (offset * 8);
@@ -75,7 +75,7 @@ namespace HermesProxy.World.Objects
                     return;
                 }
 
-                if ((ushort)(GetUpdateField<uint>(index) >> (offset * 16)) != ushortValue)
+                if (forceSend || (ushort)(GetUpdateField<uint>(index) >> (offset * 16)) != ushortValue)
                 {
                     m_updateValues[(int)index].UnsignedValue &= ~((uint)0xFFFF << (offset * 16));
                     m_updateValues[(int)index].UnsignedValue |= (uint)ushortValue << (offset * 16);
@@ -84,7 +84,7 @@ namespace HermesProxy.World.Objects
             }
             else if (value is int intValue)
             {
-                if (m_updateValues[(int)index].SignedValue != intValue)
+                if (forceSend || m_updateValues[(int)index].SignedValue != intValue)
                 {
                     m_updateValues[(int)index].SignedValue = intValue;
                     m_updateMask.SetBit((int)index);
@@ -92,7 +92,7 @@ namespace HermesProxy.World.Objects
             }
             else if (value is uint uintValue)
             {
-                if (m_updateValues[(int)index].UnsignedValue != uintValue)
+                if (forceSend || m_updateValues[(int)index].UnsignedValue != uintValue)
                 {
                     m_updateValues[(int)index].UnsignedValue = uintValue;
                     m_updateMask.SetBit((int)index);
@@ -100,7 +100,7 @@ namespace HermesProxy.World.Objects
             }
             else if (value is float floatValue)
             {
-                if (m_updateValues[(int)index].FloatValue != floatValue)
+                if (forceSend || m_updateValues[(int)index].FloatValue != floatValue)
                 {
                     m_updateValues[(int)index].FloatValue = floatValue;
                     m_updateMask.SetBit((int)index);
@@ -108,7 +108,7 @@ namespace HermesProxy.World.Objects
             }
             else if (value is ulong ulongValue)
             {
-                if (GetUpdateField<ulong>(index) != ulongValue)
+                if (forceSend || GetUpdateField<ulong>(index) != ulongValue)
                 {
                     m_updateValues[(int)index].UnsignedValue = MathFunctions.Pair64_LoPart(ulongValue);
                     m_updateValues[(int)index + 1].UnsignedValue = MathFunctions.Pair64_HiPart(ulongValue);
@@ -118,7 +118,7 @@ namespace HermesProxy.World.Objects
             }
             else if (value is WowGuid128 guid)
             {
-                //if (GetUpdateField<WowGuid128>(index) != guid)
+                //if (forceSend || GetUpdateField<WowGuid128>(index) != guid)
                 //{
                 SetUpdateField<ulong>(index, guid.GetLowValue());
                 SetUpdateField<ulong>((int)index + 2, guid.GetHighValue());

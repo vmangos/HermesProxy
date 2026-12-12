@@ -909,7 +909,9 @@ namespace HermesProxy.World.Objects.Version.V1_14_0_40237
                 if (unitData.NativeXDisplayScale != null)
                     m_fields.SetUpdateField<float>(UnitField.UNIT_FIELD_NATIVE_X_DISPLAY_SCALE, (float)unitData.NativeXDisplayScale);
                 if (unitData.MountDisplayID != null)
-                    m_fields.SetUpdateField<int>(UnitField.UNIT_FIELD_MOUNTDISPLAYID, (int)unitData.MountDisplayID);
+                    m_fields.SetUpdateField<int>(UnitField.UNIT_FIELD_MOUNTDISPLAYID, (int)unitData.MountDisplayID, 0, true);
+                else if (m_updateData.Type != Enums.UpdateTypeModern.Values)
+                    m_fields.SetUpdateField<int>(UnitField.UNIT_FIELD_MOUNTDISPLAYID, 0, 0, true);
                 if (unitData.MinDamage != null)
                     m_fields.SetUpdateField<float>(UnitField.UNIT_FIELD_MINDAMAGE, (float)unitData.MinDamage);
                 if (unitData.MaxDamage != null)
