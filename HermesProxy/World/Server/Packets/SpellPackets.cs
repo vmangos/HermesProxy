@@ -1601,4 +1601,14 @@ namespace HermesProxy.World.Server.Packets
         public int ModifierValue;
         public byte ClassIndex;
     }
+
+    public class FeignDeathResisted : ServerPacket
+    {
+        public FeignDeathResisted() : base(Opcode.SMSG_FEIGN_DEATH_RESISTED, ConnectionType.Instance) { }
+
+        public override void Write()
+        {
+
+        }
+    }
 }

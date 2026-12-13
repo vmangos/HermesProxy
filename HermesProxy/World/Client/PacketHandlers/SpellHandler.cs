@@ -1135,5 +1135,11 @@ namespace HermesProxy.World.Client
             else
                 GetSession().GameState.SetPctSpellMod(modIndex, classIndex, modValue);
         }
+
+        [PacketHandler(Opcode.SMSG_FEIGN_DEATH_RESISTED)]
+        void HandleFeignDeathResisted(WorldPacket packet)
+        {
+            SendPacketToClient(new FeignDeathResisted());
+        }
     }
 }
