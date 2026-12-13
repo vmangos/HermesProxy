@@ -472,6 +472,14 @@ namespace HermesProxy.World.Client
             SendPacketToClient(message);
         }
 
+        [PacketHandler(Opcode.SMSG_CHAT_WRONG_FACTION)]
+        void HandleChatWrongFaction(WorldPacket packet)
+        {
+            // Modern clients don't have this opcode so send same message as chat packet.
+            ChatPkt chat = new ChatPkt(GetSession(), ChatMessageTypeModern.System, "You can only whisper to members of your alliance.");
+            SendPacketToClient(chat);
+        }
+
         public void SendChatJoinChannel(int channelId, string channelName, string password)
         {
             WorldPacket packet = new WorldPacket(Opcode.CMSG_CHAT_JOIN_CHANNEL);
