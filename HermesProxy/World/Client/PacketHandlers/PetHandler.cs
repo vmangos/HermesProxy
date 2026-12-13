@@ -166,5 +166,39 @@ namespace HermesProxy.World.Client
             mode.Flag = packet.ReadUInt8();
             SendPacketToClient(mode);
         }
+
+        [PacketHandler(Opcode.SMSG_PET_DISMISS_SOUND)]
+        void HandlePetDismissSound(WorldPacket packet)
+        {
+            uint modelId = packet.ReadUInt32();
+            uint displayId;
+
+            switch (modelId)
+            {
+                case 11: // Imp
+                case 371: // Imp
+                    displayId = 268;
+                    break;
+                case 162: // Voidwalker
+                    displayId = 1132;
+                    break;
+                case 37: // Succubus
+                    displayId = 4162;
+                    break;
+                case 68: // Doomguard
+                    displayId = 1912;
+                    break;
+                case 551: // Felguard
+                    displayId = 14255;
+                    break;
+                default:
+                    return;
+            }
+
+            PetDimissSound pet = new PetDimissSound();
+            pet.DisplayId = displayId;
+            pet.Position = packet.ReadVector3();
+            SendPacketToClient(pet);
+        }
     }
 }

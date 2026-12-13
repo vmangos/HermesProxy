@@ -405,4 +405,18 @@ namespace HermesProxy.World.Server.Packets
         public uint SpellID;
         public bool State;
     }
+
+    class PetDimissSound : ServerPacket
+    {
+        public PetDimissSound() : base(Opcode.SMSG_PET_DISMISS_SOUND, ConnectionType.Instance) { }
+
+        public override void Write()
+        {
+            _worldPacket.WriteUInt32(DisplayId);
+            _worldPacket.WriteVector3(Position);
+        }
+
+        public uint DisplayId;
+        public Vector3 Position;
+    }
 }
