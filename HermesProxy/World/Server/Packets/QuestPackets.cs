@@ -810,7 +810,7 @@ namespace HermesProxy.World.Server.Packets
 
     class QuestLogFull : ServerPacket
     {
-        public QuestLogFull() : base(Opcode.SMSG_QUEST_LOG_FULL) { }
+        public QuestLogFull() : base(Opcode.SMSG_QUEST_LOG_FULL, ConnectionType.Instance) { }
 
         public override void Write()
         {
