@@ -807,4 +807,14 @@ namespace HermesProxy.World.Server.Packets
         public uint QuestID;
         public QuestPushReason Result;
     }
+
+    class QuestLogFull : ServerPacket
+    {
+        public QuestLogFull() : base(Opcode.SMSG_QUEST_LOG_FULL) { }
+
+        public override void Write()
+        {
+
+        }
+    }
 }

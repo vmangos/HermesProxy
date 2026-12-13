@@ -438,5 +438,12 @@ namespace HermesProxy.World.Client
             quest.Result = (QuestPushReason)packet.ReadUInt8();
             SendPacketToClient(quest);
         }
+
+        [PacketHandler(Opcode.SMSG_QUEST_LOG_FULL)]
+        void HandleQuestLogFull(WorldPacket packet)
+        {
+            QuestLogFull quest = new QuestLogFull();
+            SendPacketToClient(quest);
+        }
     }
 }
