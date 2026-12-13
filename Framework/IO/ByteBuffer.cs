@@ -367,10 +367,9 @@ namespace Framework.IO
 
         public void WritePackXYZ(Vector3 pos)
         {
-            uint packed = 0;
-            packed |= ((uint)(pos.X / 0.25f) & 0x7FF);
-            packed |= ((uint)(pos.Y / 0.25f) & 0x7FF) << 11;
-            packed |= ((uint)(pos.Z / 0.25f) & 0x3FF) << 22;
+            uint packed = (uint)(int)(pos.X * 4f) & 0x7FF;
+            packed |= ((uint)(int)(pos.Y * 4f) & 0x7FF) << 11;
+            packed |= ((uint)(int)(pos.Z * 4f) & 0x3FF) << 22;
             WriteUInt32(packed);
         }
 
