@@ -302,6 +302,10 @@ namespace HermesProxy
             uint bgId = GameData.GetBattlegroundIdFromMapId((uint)CurrentMapId);
             if (bgId != 0)
             {
+                // Likely disconnected inside BG.
+                if (IsFirstEnterWorld)
+                    return true;
+
                 // Only if we are properly queued for the BG.
                 foreach (var queue in BattleFieldQueueTypes)
                 {
