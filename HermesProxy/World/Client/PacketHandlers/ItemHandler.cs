@@ -248,5 +248,13 @@ namespace HermesProxy.World.Client
             enchantment.Enchantment = packet.ReadInt32();
             SendPacketToClient(enchantment);
         }
+        [PacketHandler(Opcode.SMSG_ITEM_TIME_UPDATE)]
+        void HandleItemTimeUpdate(WorldPacket packet)
+        {
+            ItemTimeUpdate update = new ItemTimeUpdate();
+            update.ItemGUID = packet.ReadGuid().To128(GetSession().GameState);
+            update.Duration = packet.ReadUInt32();
+            SendPacketToClient(update);
+        }
     }
 }

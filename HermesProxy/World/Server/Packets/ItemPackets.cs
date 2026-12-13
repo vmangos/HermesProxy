@@ -738,4 +738,18 @@ namespace HermesProxy.World.Server.Packets
         public WowGuid128 ItemGUID;
         public string ItemText;
     }
+
+    public class ItemTimeUpdate : ServerPacket
+    {
+        public ItemTimeUpdate() : base(Opcode.SMSG_ITEM_TIME_UPDATE, ConnectionType.Instance) { }
+
+        public override void Write()
+        {
+            _worldPacket.WritePackedGuid128(ItemGUID);
+            _worldPacket.WriteUInt32(Duration);
+        }
+
+        public WowGuid128 ItemGUID;
+        public uint Duration;
+    }
 }
