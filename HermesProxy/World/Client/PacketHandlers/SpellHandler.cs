@@ -1181,5 +1181,16 @@ namespace HermesProxy.World.Client
             }
             SendPacketToClient(resist);
         }
+
+        [PacketHandler(Opcode.SMSG_SPELL_OR_DAMAGE_IMMUNE)]
+        void HandleSpellOrDamageImmune(WorldPacket packet)
+        {
+            SpellOrDamageImmune immune = new();
+            immune.CasterGUID = packet.ReadGuid().To128(GetSession().GameState);
+            immune.VictimGUID = packet.ReadGuid().To128(GetSession().GameState);
+            immune.SpellID = packet.ReadUInt32();
+            immune.IsPeriodic = packet.ReadBool();
+            SendPacketToClient(immune);
+        }
     }
 }

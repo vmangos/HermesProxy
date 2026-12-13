@@ -1678,4 +1678,23 @@ namespace HermesProxy.World.Server.Packets
         public float? Rolled;
         public float? Needed;
     }
+
+    public class SpellOrDamageImmune : ServerPacket
+    {
+        public SpellOrDamageImmune() : base(Opcode.SMSG_SPELL_OR_DAMAGE_IMMUNE, ConnectionType.Instance) { }
+
+        public override void Write()
+        {
+            _worldPacket.WritePackedGuid128(CasterGUID);
+            _worldPacket.WritePackedGuid128(VictimGUID);
+            _worldPacket.WriteUInt32(SpellID);
+            _worldPacket.WriteBit(IsPeriodic);
+            _worldPacket.FlushBits();
+        }
+
+        public WowGuid128 CasterGUID;
+        public WowGuid128 VictimGUID;
+        public uint SpellID;
+        public bool IsPeriodic;
+    }
 }
