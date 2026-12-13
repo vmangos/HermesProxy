@@ -368,7 +368,8 @@ namespace HermesProxy.World.Client
                 inspect.DisplayInfo.GUID = packet.ReadPackedGuid().To128(GetSession().GameState);
 
             PlayerCache cache;
-            if (!GetSession().GameState.CachedPlayers.TryGetValue(inspect.DisplayInfo.GUID, out cache))
+            if (!GetSession().GameState.CachedPlayers.TryGetValue(inspect.DisplayInfo.GUID, out cache) ||
+                String.IsNullOrEmpty(cache.Name) || cache.ClassId == Class.None || cache.RaceId == Race.None)
                 return;
 
             inspect.DisplayInfo.Name = cache.Name;

@@ -286,17 +286,26 @@ namespace HermesProxy.World.Client
                 PlayerCache cache;
                 if (GetSession().GameState.CachedPlayers.TryGetValue(player.PlayerGUID, out cache))
                 {
-                    player.Sex = cache.SexId;
-                    player.PlayerRace = cache.RaceId;
-                    player.PlayerClass = cache.ClassId;
-                    player.Faction = GameData.IsAllianceRace(cache.RaceId);
+                    if (cache.SexId != Gender.None)
+                        player.Sex = cache.SexId;
+
+                    if (cache.RaceId != Race.None)
+                    {
+                        player.PlayerRace = cache.RaceId;
+                        player.Faction = GameData.IsAllianceRace(cache.RaceId);
+                    }
+
+                    if (cache.ClassId != Class.None)
+                        player.PlayerClass = cache.ClassId;
                 }
-                else
-                {
+
+                if (player.Sex == Gender.None)
                     player.Sex = Gender.Male;
+                if (player.PlayerRace == Race.None)
                     player.PlayerRace = Race.Human;
+                if (player.PlayerClass == Class.None)
                     player.PlayerClass = Class.Warrior;
-                }
+
                 pvp.Statistics.Add(player);
             }
             SendPacketToClient(pvp);
@@ -360,19 +369,27 @@ namespace HermesProxy.World.Client
                 PlayerCache cache;
                 if (GetSession().GameState.CachedPlayers.TryGetValue(player.PlayerGUID, out cache))
                 {
-                    player.Sex = cache.SexId;
-                    player.PlayerRace = cache.RaceId;
-                    player.PlayerClass = cache.ClassId;
+                    if (cache.SexId != Gender.None)
+                        player.Sex = cache.SexId;
 
-                    if (pvp.ArenaTeams == null)
-                        player.Faction = GameData.IsAllianceRace(cache.RaceId);
+                    if (cache.RaceId != Race.None)
+                    {
+                        player.PlayerRace = cache.RaceId;
+                        if (pvp.ArenaTeams == null)
+                            player.Faction = GameData.IsAllianceRace(cache.RaceId);
+                    }
+
+                    if (cache.ClassId != Class.None)
+                        player.PlayerClass = cache.ClassId;
                 }
-                else
-                {
+
+                if (player.Sex == Gender.None)
                     player.Sex = Gender.Male;
+                if (player.PlayerRace == Race.None)
                     player.PlayerRace = Race.Human;
+                if (player.PlayerClass == Class.None)
                     player.PlayerClass = Class.Warrior;
-                }
+
                 pvp.Statistics.Add(player);
             }
             SendPacketToClient(pvp);
