@@ -1452,6 +1452,13 @@ namespace HermesProxy.World.Client
                 if (UNIT_FIELD_LEVEL >= 0 && updateMaskArray[UNIT_FIELD_LEVEL])
                 {
                     updateData.UnitData.Level = updates[UNIT_FIELD_LEVEL].Int32Value;
+
+                    if (objectType == ObjectType.Player)
+                    {
+                        PlayerCache cache = new PlayerCache();
+                        cache.Level = (byte)updateData.UnitData.Level;
+                        GetSession().GameState.UpdatePlayerCache(guid, cache);
+                    }
                 }
                 int UNIT_FIELD_FACTIONTEMPLATE = LegacyVersion.GetUpdateField(UnitField.UNIT_FIELD_FACTIONTEMPLATE);
                 if (UNIT_FIELD_FACTIONTEMPLATE >= 0 && updateMaskArray[UNIT_FIELD_FACTIONTEMPLATE])
@@ -1473,7 +1480,14 @@ namespace HermesProxy.World.Client
                     if (objectType == ObjectType.Unit)
                         GetSession().GameState.StoreCreatureClass(guid.GetEntry(), (Class)updateData.UnitData.ClassId);
                     else
+                    {
+                        PlayerCache cache = new PlayerCache();
+                        cache.RaceId = (Race)updateData.UnitData.RaceId;
+                        cache.ClassId = (Class)updateData.UnitData.ClassId;
+                        cache.SexId = (Gender)updateData.UnitData.SexId;
+                        GetSession().GameState.UpdatePlayerCache(guid, cache);
                         updateData.PlayerData.ArenaFaction = (byte)(GameData.IsAllianceRace((Race)updateData.UnitData.RaceId) ? 1 : 0);
+                    }
                 }
 
                 int UNIT_FIELD_POWER1 = LegacyVersion.GetUpdateField(UnitField.UNIT_FIELD_POWER1);
