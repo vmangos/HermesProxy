@@ -7,13 +7,16 @@
     <StartupObject>HermesProxy.Server</StartupObject>
     <ApplicationIcon>Hermes.ico</ApplicationIcon>
     <Platforms>x64</Platforms>
-    <Copyright>Copyright © brotalnia 2023</Copyright>
+    <Copyright>Copyright © brotalnia 2026</Copyright>
     <Authors>brotalnia</Authors>
     <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
     <AppendTargetFrameworkToOutputPath>False</AppendTargetFrameworkToOutputPath>
     <AppendRuntimeIdentifierToOutputPath>False</AppendRuntimeIdentifierToOutputPath>
     <PublishSingleFile>true</PublishSingleFile>
     <SelfContained>true</SelfContained>
+    <Company>vmangos</Company>
+    <PackageProjectUrl>https://github.com/vmangos/HermesProxy</PackageProjectUrl>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
   </PropertyGroup>
   
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
