@@ -2096,10 +2096,10 @@ namespace HermesProxy.World.Client
                             updateData.PlayerData.VisibleItems[i] = new VisibleItem();
                             if (updates.ContainsKey(itemIdIndex))
                                 updateData.PlayerData.VisibleItems[i].ItemID = updates[itemIdIndex].Int32Value;
-                            if (updates.ContainsKey(tempEnchantIndex))
-                                updateData.PlayerData.VisibleItems[i].ItemVisual = (ushort)GameData.GetItemEnchantVisual(updates[tempEnchantIndex].UInt32Value);
-                            if (updates.ContainsKey(permEnchantIndex) && (!updates.ContainsKey(tempEnchantIndex) || updateData.PlayerData.VisibleItems[i].ItemVisual == 0))
+                            if (updates.ContainsKey(permEnchantIndex))
                                 updateData.PlayerData.VisibleItems[i].ItemVisual = (ushort)GameData.GetItemEnchantVisual(updates[permEnchantIndex].UInt32Value);
+                            if (updates.ContainsKey(tempEnchantIndex) && (!updates.ContainsKey(permEnchantIndex) || updateData.PlayerData.VisibleItems[i].ItemVisual == 0))
+                                updateData.PlayerData.VisibleItems[i].ItemVisual = (ushort)GameData.GetItemEnchantVisual(updates[tempEnchantIndex].UInt32Value);
                         }
                     }
                 }
