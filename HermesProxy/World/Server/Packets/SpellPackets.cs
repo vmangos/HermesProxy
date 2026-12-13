@@ -1652,4 +1652,30 @@ namespace HermesProxy.World.Server.Packets
         public WowGuid128 CasterGUID;
         public List<SpellLogMissEntry> Entries = new();
     }
+
+    public class ProcResist : ServerPacket
+    {
+        public ProcResist() : base(Opcode.SMSG_PROC_RESIST, ConnectionType.Instance) { }
+
+        public override void Write()
+        {
+            _worldPacket.WritePackedGuid128(CasterGUID);
+            _worldPacket.WritePackedGuid128(TargetGUID);
+            _worldPacket.WriteUInt32(SpellID);
+            _worldPacket.WriteBit(Rolled != null);
+            _worldPacket.WriteBit(Needed != null);
+            _worldPacket.FlushBits();
+
+            if (Rolled != null)
+                _worldPacket.WriteFloat(Rolled.Value);
+            if (Needed != null)
+                _worldPacket.WriteFloat(Needed.Value);
+        }
+
+        public WowGuid128 CasterGUID;
+        public WowGuid128 TargetGUID;
+        public uint SpellID;
+        public float? Rolled;
+        public float? Needed;
+    }
 }

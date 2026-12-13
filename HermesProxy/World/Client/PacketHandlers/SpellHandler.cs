@@ -1165,5 +1165,21 @@ namespace HermesProxy.World.Client
             }
             SendPacketToClient(miss);
         }
+
+        [PacketHandler(Opcode.SMSG_PROC_RESIST)]
+        void HandleProcResist(WorldPacket packet)
+        {
+            ProcResist resist = new();
+            resist.CasterGUID = packet.ReadGuid().To128(GetSession().GameState);
+            resist.TargetGUID = packet.ReadGuid().To128(GetSession().GameState);
+            resist.SpellID = packet.ReadUInt32();
+            bool useExtendedInfo = packet.ReadBool();
+            if (useExtendedInfo)
+            {
+                resist.Rolled = packet.ReadFloat();
+                resist.Needed = packet.ReadFloat();
+            }
+            SendPacketToClient(resist);
+        }
     }
 }
