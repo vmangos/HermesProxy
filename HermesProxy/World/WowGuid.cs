@@ -6,6 +6,10 @@ namespace HermesProxy.World
 {
     public abstract class WowGuid
     {
+        // Some servers don't use correct high guid type for expansion.
+        public static HighGuidTypeLegacy UsedShipTransportHighGuid;
+        public static HighGuidTypeLegacy UsedElevatorTransportHighGuid;
+
         public ulong Low { get; protected set; }
         public HighGuid HighGuid { get; protected set; }
         public ulong High { get; protected set; }
@@ -182,7 +186,10 @@ namespace HermesProxy.World
                 case HighGuidType.Item:
                     return Create(HighGuidType703.Item, guid.GetCounter());
                 case HighGuidType.Transport:
+                    WowGuid.UsedElevatorTransportHighGuid = guid.GetHighGuidTypeLegacy();
+                    return TransportCreate(guid.GetCounter(), guid.GetEntry());
                 case HighGuidType.MOTransport:
+                    WowGuid.UsedShipTransportHighGuid = guid.GetHighGuidTypeLegacy();
                     return TransportCreate(guid.GetCounter(), guid.GetEntry());
                 case HighGuidType.RaidGroup:
                     return Create(HighGuidType703.RaidGroup, guid.GetCounter());
@@ -379,9 +386,19 @@ namespace HermesProxy.World
                     return new WowGuid64(HighGuidTypeLegacy.Item, (uint)guid.GetCounter());
                 case HighGuidType.Transport:
                     if (guid.GetEntry() != 0)
-                        return new WowGuid64((LegacyVersion.ExpansionVersion > 1) ? HighGuidTypeLegacy.Transport : HighGuidTypeLegacy.Transport2, guid.GetEntry(), (uint)guid.GetCounter());
+                    {
+                        HighGuidTypeLegacy oldHighGuidType = WowGuid.UsedElevatorTransportHighGuid;
+                        if (oldHighGuidType == HighGuidTypeLegacy.None)
+                            oldHighGuidType = (LegacyVersion.ExpansionVersion > 1) ? HighGuidTypeLegacy.Transport : HighGuidTypeLegacy.Transport2;
+                        return new WowGuid64(oldHighGuidType, guid.GetEntry(), (uint)guid.GetCounter());
+                    }
                     else
-                        return new WowGuid64((LegacyVersion.ExpansionVersion > 1) ? HighGuidTypeLegacy.MOTransport : HighGuidTypeLegacy.MOTransport2, (uint)guid.GetCounter());
+                    {
+                        HighGuidTypeLegacy oldHighGuidType = WowGuid.UsedShipTransportHighGuid;
+                        if (oldHighGuidType == HighGuidTypeLegacy.None)
+                            oldHighGuidType = (LegacyVersion.ExpansionVersion > 1) ? HighGuidTypeLegacy.MOTransport : HighGuidTypeLegacy.MOTransport2;
+                        return new WowGuid64(oldHighGuidType, (uint)guid.GetCounter());
+                    }
                 case HighGuidType.RaidGroup:
                     return new WowGuid64(HighGuidTypeLegacy.Group, (uint)guid.GetCounter());
                 case HighGuidType.GameObject:
