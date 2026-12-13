@@ -58,6 +58,15 @@ namespace HermesProxy.World.Client
             SendPacketToClient(moveUpdate);
         }
 
+        [PacketHandler(Opcode.MSG_MOVE_TIME_SKIPPED)]
+        void HandleMoveTimeSkipped(WorldPacket packet)
+        {
+            MoveSkipTime skip = new MoveSkipTime();
+            skip.MoverGUID = packet.ReadPackedGuid().To128(GetSession().GameState);
+            skip.TimeSkipped = packet.ReadUInt32();
+            SendPacketToClient(skip);
+        }
+
         [PacketHandler(Opcode.MSG_MOVE_KNOCK_BACK)]
         void HandleMoveKnockBack(WorldPacket packet)
         {

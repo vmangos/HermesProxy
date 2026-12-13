@@ -557,6 +557,7 @@ namespace HermesProxy.World.Server.Packets
         public MovementInfo MoveInfo;
         public int SplineID;
     }
+
     class MoveTimeSkipped : ClientPacket
     {
         public MoveTimeSkipped(WorldPacket packet) : base(packet) { }
@@ -565,6 +566,20 @@ namespace HermesProxy.World.Server.Packets
         {
             MoverGUID = _worldPacket.ReadPackedGuid128();
             TimeSkipped = _worldPacket.ReadUInt32();
+        }
+
+        public WowGuid128 MoverGUID;
+        public uint TimeSkipped;
+    }
+
+    public class MoveSkipTime : ServerPacket
+    {
+        public MoveSkipTime() : base(Opcode.SMSG_MOVE_SKIP_TIME, ConnectionType.Instance) { }
+
+        public override void Write()
+        {
+            _worldPacket.WritePackedGuid128(MoverGUID);
+            _worldPacket.WriteUInt32(TimeSkipped);
         }
 
         public WowGuid128 MoverGUID;
