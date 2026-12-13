@@ -1611,4 +1611,45 @@ namespace HermesProxy.World.Server.Packets
 
         }
     }
+
+    public class SpellLogMissDebug
+    {
+        public float HitRoll;
+        public float HitRollNeeded;
+    }
+
+    public class SpellLogMissEntry
+    {
+        public WowGuid128 VictimGUID;
+        public SpellMissInfo MissReason;
+        public SpellLogMissDebug DebugInfo;
+    }
+
+    public class SpellMissLog : ServerPacket
+    {
+        public SpellMissLog() : base(Opcode.SMSG_SPELL_MISS_LOG, ConnectionType.Instance) { }
+
+        public override void Write()
+        {
+            _worldPacket.WriteUInt32(SpellID);
+            _worldPacket.WritePackedGuid128(CasterGUID);
+            _worldPacket.WriteInt32(Entries.Count);
+            foreach (SpellLogMissEntry entry in Entries)
+            {
+                _worldPacket.WritePackedGuid128(entry.VictimGUID);
+                _worldPacket.WriteUInt8((byte)entry.MissReason);
+                _worldPacket.WriteBit(entry.DebugInfo != null);
+                if (entry.DebugInfo != null)
+                {
+                    _worldPacket.WriteFloat(entry.DebugInfo.HitRoll);
+                    _worldPacket.WriteFloat(entry.DebugInfo.HitRollNeeded);
+                }
+                _worldPacket.FlushBits();
+            }
+        }
+
+        public uint SpellID;
+        public WowGuid128 CasterGUID;
+        public List<SpellLogMissEntry> Entries = new();
+    }
 }

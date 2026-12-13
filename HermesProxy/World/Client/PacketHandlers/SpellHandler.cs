@@ -1141,5 +1141,29 @@ namespace HermesProxy.World.Client
         {
             SendPacketToClient(new FeignDeathResisted());
         }
+
+        [PacketHandler(Opcode.SMSG_SPELL_MISS_LOG)]
+        void HandleSpellMissLog(WorldPacket packet)
+        {
+            SpellMissLog miss = new();
+            miss.SpellID = packet.ReadUInt32();
+            miss.CasterGUID = packet.ReadGuid().To128(GetSession().GameState);
+            bool useExtendedInfo = packet.ReadBool();
+            uint count = packet.ReadUInt32();
+            for (uint i = 0; i < count; ++i)
+            {
+                SpellLogMissEntry log = new();
+                log.VictimGUID = packet.ReadGuid().To128(GetSession().GameState);
+                log.MissReason = (SpellMissInfo)packet.ReadUInt8();
+                if (useExtendedInfo)
+                {
+                    log.DebugInfo = new();
+                    log.DebugInfo.HitRoll = packet.ReadFloat();
+                    log.DebugInfo.HitRollNeeded = packet.ReadFloat();
+                }
+                miss.Entries.Add(log);
+            }
+            SendPacketToClient(miss);
+        }
     }
 }
