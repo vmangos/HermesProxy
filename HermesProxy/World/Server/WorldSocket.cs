@@ -284,7 +284,12 @@ namespace HermesProxy.World.Server
                     uint reason = packet.ReadUInt32();
                     Log.Print(LogType.Server, $"Client disconnected with reason {reason}.");
                     if (_connectType == ConnectionType.Realm)
-                        GetSession().OnDisconnect();
+                    {
+                        if (reason != (uint)DisconnectReason.ChangeRealm)
+                            GetSession().OnDisconnect();
+                        else
+                            GetSession().OnChangeRealm();
+                    }
                     break;
                 case Opcode.CMSG_ENABLE_NAGLE:
                     SetNoDelay(false);

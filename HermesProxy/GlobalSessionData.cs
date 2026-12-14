@@ -900,5 +900,36 @@ namespace HermesProxy
 
             GameState = new();
         }
+
+        public void OnChangeRealm()
+        {
+            if (ModernSniff != null)
+            {
+                ModernSniff.CloseFile();
+                ModernSniff = null;
+            }
+            if (LegacySniff != null)
+            {
+                LegacySniff.CloseFile();
+                LegacySniff = null;
+            }
+            if (WorldClient != null)
+            {
+                WorldClient.Disconnect();
+                WorldClient = null;
+            }
+            if (RealmSocket != null)
+            {
+                RealmSocket.CloseSocket();
+                RealmSocket = null;
+            }
+            if (InstanceSocket != null)
+            {
+                InstanceSocket.CloseSocket();
+                InstanceSocket = null;
+            }
+
+            GameState = new();
+        }
     }
 }
