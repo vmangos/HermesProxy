@@ -79,8 +79,8 @@ namespace HermesProxy.World.Client
                 packet.ReadUInt32(); // Choice Item Display Id
             }
 
-            var rewardCount = packet.ReadUInt32();
-            for (var i = 0; i < rewardCount; i++)
+            rewards.ItemCount = packet.ReadUInt32();
+            for (var i = 0; i < rewards.ItemCount; i++)
             {
                 rewards.ItemID[i] = packet.ReadUInt32();
                 rewards.ItemQty[i] = packet.ReadUInt32();
