@@ -56,10 +56,7 @@ namespace HermesProxy.World
         #region GettersAndSetters
         public static void StoreItemName(uint entry, string name)
         {
-            if (ItemNames.ContainsKey(entry))
-                ItemNames[entry] = name;
-            else
-                ItemNames.Add(entry, name);
+            ItemNames[entry] = name;
         }
 
         public static string GetItemName(uint entry)
@@ -77,10 +74,7 @@ namespace HermesProxy.World
 
         public static void StoreItemTemplate(uint entry, ItemTemplate template)
         {
-            if (ItemTemplates.ContainsKey(entry))
-                ItemTemplates[entry] = template;
-            else
-                ItemTemplates.Add(entry, template);
+            ItemTemplates[entry] = template;
         }
 
         public static ItemTemplate GetItemTemplate(uint entry)
@@ -93,10 +87,7 @@ namespace HermesProxy.World
 
         public static void StoreQuestTemplate(uint entry, QuestTemplate template)
         {
-            if (QuestTemplates.ContainsKey(entry))
-                QuestTemplates[entry] = template;
-            else
-                QuestTemplates.Add(entry, template);
+            QuestTemplates[entry] = template;
         }
 
         public static QuestTemplate GetQuestTemplate(uint entry)
@@ -123,10 +114,7 @@ namespace HermesProxy.World
 
         public static void StoreCreatureTemplate(uint entry, CreatureTemplate template)
         {
-            if (CreatureTemplates.ContainsKey(entry))
-                CreatureTemplates[entry] = template;
-            else
-                CreatureTemplates.Add(entry, template);
+            CreatureTemplates[entry] = template;
         }
 
         public static CreatureTemplate GetCreatureTemplate(uint entry)
@@ -167,10 +155,7 @@ namespace HermesProxy.World
         {
             if (ItemEffects.ContainsKey(itemId))
             {
-                if (ItemEffects[itemId].ContainsKey(spellId))
-                    ItemEffects[itemId][spellId] = slot;
-                else
-                    ItemEffects[itemId].Add(spellId, slot);
+                ItemEffects[itemId][spellId] = slot;
             }
             else
             {
@@ -2024,10 +2009,7 @@ namespace HermesProxy.World
                     uint casterPlayerConditionId = UInt32.Parse(fields[11]);
                     uint spellId = UInt32.Parse(fields[12]);
 
-                    if (SpellVisuals.ContainsKey(spellId))
-                        SpellVisuals[spellId] = id;
-                    else
-                        SpellVisuals.Add(spellId, id);
+                    SpellVisuals[spellId] = id;
 
                     HotfixRecord record = new HotfixRecord();
                     record.TableHash = DB2Hash.SpellXSpellVisual;

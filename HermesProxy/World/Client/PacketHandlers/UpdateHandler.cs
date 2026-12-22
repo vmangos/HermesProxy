@@ -331,10 +331,7 @@ namespace HermesProxy.World.Client
             var updates = ReadValuesUpdateBlock(packet, ref type, index, true, null, out updateMaskArray);
             StoreObjectUpdate(guid, type, updateMaskArray, updates, auraUpdate, null, true, updateData);
             GetSession().GameState.ObjectCacheMutex.WaitOne();
-            if (!GetSession().GameState.ObjectCacheLegacy.ContainsKey(guid))
-                GetSession().GameState.ObjectCacheLegacy.Add(guid, updates);
-            else
-                GetSession().GameState.ObjectCacheLegacy[guid] = updates;
+            GetSession().GameState.ObjectCacheLegacy[guid] = updates;
             GetSession().GameState.ObjectCacheMutex.ReleaseMutex();
         }
 
@@ -740,10 +737,7 @@ namespace HermesProxy.World.Client
                 {
                     for (int k = 0; k < fieldData.Count; ++k)
                     {
-                        if (!dict.ContainsKey(start + k))
-                            dict.Add(start + k, fieldData[k]);
-                        else
-                            dict[start + k] = fieldData[k];
+                        dict[start + k] = fieldData[k];
                     }
                 }  
             }

@@ -198,15 +198,7 @@ namespace HermesProxy
         {
             if (FlatSpellMods.ContainsKey(spellMod))
             {
-                if (FlatSpellMods[spellMod].ContainsKey(spellMask))
-                {
-                    FlatSpellMods[spellMod][spellMask] = amount;
-
-                }
-                else
-                {
-                    FlatSpellMods[spellMod].Add(spellMask, amount);
-                }
+                FlatSpellMods[spellMod][spellMask] = amount;
             }
             else
             {
@@ -219,15 +211,7 @@ namespace HermesProxy
         {
             if (PctSpellMods.ContainsKey(spellMod))
             {
-                if (PctSpellMods[spellMod].ContainsKey(spellMask))
-                {
-                    PctSpellMods[spellMod][spellMask] = amount;
-
-                }
-                else
-                {
-                    PctSpellMods[spellMod].Add(spellMask, amount);
-                }
+                PctSpellMods[spellMod][spellMask] = amount;
             }
             else
             {
@@ -337,10 +321,7 @@ namespace HermesProxy
         }
         public void StoreBattleFieldQueueType(uint queueSlot, uint mapOrBgId)
         {
-            if (BattleFieldQueueTypes.ContainsKey(queueSlot))
-                BattleFieldQueueTypes[queueSlot] = mapOrBgId;
-            else
-                BattleFieldQueueTypes.Add(queueSlot, mapOrBgId);
+            BattleFieldQueueTypes[queueSlot] = mapOrBgId;
         }
         public uint GetBattleFieldQueueType(uint queueSlot)
         {
@@ -350,10 +331,7 @@ namespace HermesProxy
         }
         public void StoreBattleFieldQueueArenaType(uint queueSlot, byte arenaType)
         {
-            if (BattleFieldQueueArenaTypes.ContainsKey(queueSlot))
-                BattleFieldQueueArenaTypes[queueSlot] = arenaType;
-            else
-                BattleFieldQueueArenaTypes.Add(queueSlot, arenaType);
+            BattleFieldQueueArenaTypes[queueSlot] = arenaType;
         }
         public byte GetBattleFieldQueueArenaType(uint queueSlot)
         {
@@ -365,10 +343,7 @@ namespace HermesProxy
         {
             if (UnitAuraDurationLeft.ContainsKey(guid))
             {
-                if (UnitAuraDurationLeft[guid].ContainsKey(slot))
-                    UnitAuraDurationLeft[guid][slot] = duration;
-                else
-                    UnitAuraDurationLeft[guid].Add(slot, duration);
+                UnitAuraDurationLeft[guid][slot] = duration;
             }
             else
             {
@@ -379,10 +354,7 @@ namespace HermesProxy
 
             if (UnitAuraDurationUpdateTime.ContainsKey(guid))
             {
-                if (UnitAuraDurationUpdateTime[guid].ContainsKey(slot))
-                    UnitAuraDurationUpdateTime[guid][slot] = currentTime;
-                else
-                    UnitAuraDurationUpdateTime[guid].Add(slot, currentTime);
+                UnitAuraDurationUpdateTime[guid][slot] = currentTime;
             }
             else
             {
@@ -395,10 +367,7 @@ namespace HermesProxy
         {
             if (UnitAuraDurationFull.ContainsKey(guid))
             {
-                if (UnitAuraDurationFull[guid].ContainsKey(slot))
-                    UnitAuraDurationFull[guid][slot] = duration;
-                else
-                    UnitAuraDurationFull[guid].Add(slot, duration);
+                UnitAuraDurationFull[guid][slot] = duration;
             }
             else
             {
@@ -444,10 +413,7 @@ namespace HermesProxy
         {
             if (UnitAuraCaster.ContainsKey(target))
             {
-                if (UnitAuraCaster[target].ContainsKey(slot))
-                    UnitAuraCaster[target][slot] = caster;
-                else
-                    UnitAuraCaster[target].Add(slot, caster);
+                UnitAuraCaster[target][slot] = caster;
             }
             else
             {
@@ -486,10 +452,7 @@ namespace HermesProxy
         {
             if (LastAuraCasterOnTarget.ContainsKey(target))
             {
-                if (LastAuraCasterOnTarget[target].ContainsKey(spellId))
-                    LastAuraCasterOnTarget[target][spellId] = caster;
-                else
-                    LastAuraCasterOnTarget[target].Add(spellId, caster);
+                LastAuraCasterOnTarget[target][spellId] = caster;
             }
             else
             {
@@ -514,10 +477,7 @@ namespace HermesProxy
         }
         public void StorePlayerGuildId(WowGuid128 guid, uint guildId)
         {
-            if (PlayerGuildIds.ContainsKey(guid))
-                PlayerGuildIds[guid] = guildId;
-            else
-                PlayerGuildIds.Add(guid, guildId);
+            PlayerGuildIds[guid] = guildId;
         }
         public uint GetPlayerGuildId(WowGuid128 guid)
         {
@@ -550,10 +510,7 @@ namespace HermesProxy
         }
         public void StorePetNumber(uint petNumber, WowGuid128 guid)
         {
-            if (PetGuidsByNumber.ContainsKey(petNumber))
-                PetGuidsByNumber[petNumber] = guid;
-            else
-                PetGuidsByNumber.Add(petNumber, guid);
+            PetGuidsByNumber[petNumber] = guid;
         }
         public WowGuid128 GetPetGuidByNumber(uint petNumber)
         {
@@ -564,10 +521,7 @@ namespace HermesProxy
         }
         public void StoreOriginalObjectType(WowGuid128 guid, ObjectType type)
         {
-            if (OriginalObjectTypes.ContainsKey(guid))
-                OriginalObjectTypes[guid] = type;
-            else
-                OriginalObjectTypes.Add(guid, type);
+            OriginalObjectTypes[guid] = type;
         }
         public ObjectType GetOriginalObjectType(WowGuid128 guid)
         {
@@ -578,10 +532,7 @@ namespace HermesProxy
         }
         public void StoreRealSpell(uint realSpellId, uint learnSpellId)
         {
-            if (RealSpellToLearnSpell.ContainsKey(realSpellId))
-                RealSpellToLearnSpell[realSpellId] = learnSpellId;
-            else
-                RealSpellToLearnSpell.Add(realSpellId, learnSpellId);
+            RealSpellToLearnSpell[realSpellId] = learnSpellId;
         }
         public uint GetLearnSpellFromRealSpell(uint spellId)
         {
@@ -592,17 +543,11 @@ namespace HermesProxy
         }
         public void StoreCreatureClass(uint entry, Class classId)
         {
-            if (CreatureClasses.ContainsKey(entry))
-                CreatureClasses[entry] = classId;
-            else
-                CreatureClasses.Add(entry, classId);
+            CreatureClasses[entry] = classId;
         }
         public void SetItemBuyCount(uint itemId, uint buyCount)
         {
-            if (ItemBuyCount.ContainsKey(itemId))
-                ItemBuyCount[itemId] = buyCount;
-            else
-                ItemBuyCount.Add(itemId, buyCount);
+            ItemBuyCount[itemId] = buyCount;
         }
         public uint GetItemBuyCount(uint itemId)
         {
@@ -613,10 +558,7 @@ namespace HermesProxy
         }
         public void SetChannelId(string name, int id)
         {
-            if (ChannelIds.ContainsKey(name))
-                ChannelIds[name] = id;
-            else
-                ChannelIds.Add(name, id);
+            ChannelIds[name] = id;
         }
         public string GetChannelName(int id)
         {
@@ -808,10 +750,7 @@ namespace HermesProxy
 
         public void StoreGuildRankNames(uint guildId, List<string> ranks)
         {
-            if (GuildRanks.ContainsKey(guildId))
-                GuildRanks[guildId] = ranks;
-            else
-                GuildRanks.Add(guildId, ranks);
+            GuildRanks[guildId] = ranks;
         }
         public uint GetGuildRankIdByName(uint guildId, string name)
         {
@@ -834,10 +773,7 @@ namespace HermesProxy
         }
         public void StoreGuildGuidAndName(WowGuid128 guid, string name)
         {
-            if (GuildsByName.ContainsKey(name))
-                GuildsByName[name] = guid;
-            else
-                GuildsByName.Add(name, guid);
+            GuildsByName[name] = guid;
         }
         public WowGuid128 GetGuildGuid(string name)
         {

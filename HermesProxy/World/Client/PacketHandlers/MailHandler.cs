@@ -167,10 +167,7 @@ namespace HermesProxy.World.Client
             uint itemTextId = packet.ReadUInt32();
             string text = packet.ReadCString();
 
-            if (GetSession().GameState.ItemTexts.ContainsKey(itemTextId))
-                GetSession().GameState.ItemTexts[itemTextId] = text;
-            else
-                GetSession().GameState.ItemTexts.Add(itemTextId, text);
+            GetSession().GameState.ItemTexts[itemTextId] = text;
 
             if (GetSession().GameState.RequestedItemTextIdsForItems.TryGetValue(itemTextId, out WowGuid128 itemGuid))
             {
